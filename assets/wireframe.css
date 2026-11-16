@@ -2093,20 +2093,17 @@ body[data-page="course-detail"] .page-hero.course-hero,
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 .gain-list li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 11px 14px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 2px 0;
+  font-size: 14.5px;
+  font-weight: 500;
   color: var(--kncv-black);
-  line-height: 1.35;
+  line-height: 1.45;
 }
 .gain-icon {
   color: var(--kncv-red);
