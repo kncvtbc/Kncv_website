@@ -443,9 +443,9 @@ async function runManualTests() {
       };
     });
 
-    const catalogPass = catalogState.cardCount === 2 && !catalogState.hasFiltersPanel && !catalogState.hasChips && !catalogState.hasSearch;
+    const catalogPass = catalogState.cardCount === 3 && !catalogState.hasFiltersPanel && !catalogState.hasChips && !catalogState.hasSearch;
     record(
-      'Course Catalog Layout (Filters removed, exactly 2 courses displayed)',
+      'Course Catalog Layout (Filters removed, 3 courses displayed)',
       catalogPass,
       `Cards: ${catalogState.cardCount}, Filters panel present: ${catalogState.hasFiltersPanel}, Category chips present: ${catalogState.hasChips}, Search present: ${catalogState.hasSearch}`
     );

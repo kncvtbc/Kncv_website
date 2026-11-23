@@ -60,42 +60,33 @@
           <a href="index.html" class="logo footer-logo" aria-label="KNCV TB Plus Home">
             <img src="KNCV_TB_PLUS_W.png" alt="KNCV TB Plus" class="kncv-logo-img-footer" />
           </a>
-          <p class="footer-tagline">KNCV: Together we can end TB.</p>
-          <p class="small footer-desc">To save lives and end human suffering through the promotion of health and the global elimination of tuberculosis and other related diseases.</p>
-          <div class="footer-contact-block">
-            <p class="small"><strong>How to contact us?</strong></p>
-            <p class="small">Tel: <a href="tel:+31704167222">+31 (0)70 416 7222</a></p>
-            <p class="small">Web: <a href="https://www.kncvtbc.org/en" target="_blank" rel="noopener">kncvtbc.org/en</a></p>
-            <p class="small">KNCV Tuberculosefonds · Maanweg 174, 2516 AB Den Haag, The Netherlands</p>
-            <p class="small">Email: <a href="mailto:info@kncvtbc.org">info@kncvtbc.org</a> · <a href="https://www.kncvtbc.org" target="_blank" rel="noopener">www.kncvtbc.org</a></p>
-          </div>
+          <p class="footer-tagline">Together we can end TB.</p>
+        </div>
+        <div><h3>Learn</h3><ul><li><a href="courses.html">All courses</a></li><li><a href="community.html">Community of Practice</a></li><li><a href="#lms">Learner dashboard ↗</a></li></ul></div>
+        <div><h3>Resources</h3><ul><li><a href="resources.html">Resource Hubs</a></li><li><a href="toolkits.html">Toolkits</a></li><li><a href="webinars.html">Webinars</a></li><li><a href="publications.html">Publications</a></li></ul></div>
+        <div class="footer-contact-col">
+          <h3>Contact</h3>
+          <p class="small footer-desc">Maanweg 174, 2516 AB The Hague, The Netherlands</p>
+          <p class="small footer-desc"><a href="mailto:info@kncvtbc.org">info@kncvtbc.org</a><br><a href="tel:+31704167222">+31 (0)70 416 7222</a></p>
           <div class="footer-socials" aria-label="KNCV Social Media Accounts">
-            <a href="https://twitter.com/KNCVTBC" target="_blank" rel="noopener" aria-label="Twitter @KNCVTBC" title="Twitter: KNCVTBC">
+            <a href="https://twitter.com/KNCVTBC" target="_blank" rel="noopener" aria-label="X (Twitter) @KNCVTBC" title="X (Twitter)">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              <span>KNCVTBC</span>
             </a>
-            <a href="https://www.linkedin.com/company/kncv-tuberculosis-foundation" target="_blank" rel="noopener" aria-label="LinkedIn kncv-tuberculosis-foundation" title="LinkedIn: kncv-tuberculosis-foundation">
+            <a href="https://www.linkedin.com/company/kncv-tuberculosis-foundation" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              <span>LinkedIn</span>
             </a>
-            <a href="https://www.facebook.com/KNCVtbc" target="_blank" rel="noopener" aria-label="Facebook KNCV" title="Facebook">
+            <a href="https://www.facebook.com/KNCVtbc" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-              <span>Facebook</span>
             </a>
-            <a href="https://www.instagram.com/kncvtbc/" target="_blank" rel="noopener" aria-label="Instagram KNCV" title="Instagram">
+            <a href="https://www.instagram.com/kncvtbc/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-              <span>Instagram</span>
             </a>
           </div>
         </div>
-        <div><h3>Learn</h3><ul><li><a href="courses.html">All courses</a></li><li><a href="courses.html">Categories</a></li><li><a href="#lms">Learner dashboard ↗</a></li></ul></div>
-        <div><h3>Resources</h3><ul><li><a href="resources.html">Resource Hubs</a></li><li><a href="toolkits.html">Toolkits</a></li><li><a href="webinars.html">Webinars</a></li><li><a href="publications.html">Publications</a></li></ul></div>
-        <div><h3>Community &amp; About</h3><ul><li><a href="community.html">Community of Practice</a></li><li><a href="about.html">About KNCV</a></li><li><a href="about.html#faculty">Faculty</a></li><li><a href="about.html#partners">Partners</a></li></ul></div>
-        <div><h3>Support</h3><ul><li><a href="contact.html">Contact</a></li><li><a href="contact.html#faq">FAQ</a></li><li><a href="contact.html#support">Technical support</a></li><li><a href="https://www.kncvtbc.org/en" target="_blank" rel="noopener">kncvtbc.org/en ↗</a></li></ul></div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 KNCV TB Plus (KNCV Tuberculosis Foundation) · Knowledge Exchange · <a href="https://www.kncvtbc.org/en" target="_blank" rel="noopener" style="text-decoration:underline">kncvtbc.org/en</a></span>
-        <span><a href="contact.html#privacy">Privacy notice</a> · <a href="contact.html#privacy">Cookie settings</a></span>
+        <span>© 2026 KNCV TB Plus · Knowledge Exchange</span>
+        <span><a href="contact.html#privacy">Privacy notice</a></span>
       </div>
     </div>
   </footer>
