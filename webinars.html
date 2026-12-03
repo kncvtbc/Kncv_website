@@ -3,159 +3,436 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Webinars · KNCV Knowledge Exchange</title>
-<meta name="description" content="Watch recorded expert presentations, download slide decks, and register for upcoming live technical briefings in the KNCV Webinar Series.">
+<meta name="description" content="KNCV is continuously producing webinars with the aim to facilitate knowledge and experience exchange on all TB- related thematic areas. The webinars will be developed and presented in close collaboration with field implementers (NTP and other technical partners), international TB technical agencies and donors, and civil society organizations.">
 <link rel="stylesheet" href="assets/wireframe.css">
+<style>
+.webinar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.webinar-search {
+  position: relative;
+  flex: 0 1 460px;
+  width: 100%;
+  min-width: 260px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 18px;
+  background: #FFFFFF;
+  border: 1.5px solid #DCDCD6;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(28, 29, 27, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.webinar-search:hover {
+  border-color: #B4B4AD;
+  box-shadow: 0 4px 14px rgba(28, 29, 27, 0.06);
+}
+.webinar-search:focus-within {
+  border-color: var(--kncv-red, #E4032E);
+  box-shadow: 0 0 0 4px rgba(228, 3, 46, 0.09);
+}
+.webinar-search-icon {
+  flex-shrink: 0;
+  color: #666864;
+  transition: color 0.18s ease;
+}
+.webinar-search:focus-within .webinar-search-icon {
+  color: var(--kncv-red, #E4032E);
+}
+.webinar-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  font-family: var(--font-brand);
+  font-size: 15px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.webinar-search input:focus,
+.webinar-search input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.webinar-search input::placeholder {
+  color: #767873;
+}
+.webinar-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.webinar-search-clear {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #F0F0EC;
+  color: #3D3F3C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.webinar-search-clear[hidden] {
+  display: none;
+}
+.webinar-search-clear:hover {
+  background: var(--kncv-black, #1C1D1B);
+  color: #FFFFFF;
+}
+.webinar-search-clear:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 2px;
+}
+</style>
 </head>
 <body data-page="webinars" class="hide-notes">
 <main id="main-content" tabindex="-1">
   <!-- 1. PAGE HERO -->
-  <section class="page-hero annot" data-note="01 · Webinars header & breadcrumb">
+  <section class="page-hero annot" data-note="01 · Webinars header &amp; breadcrumb">
     <div class="container">
       <nav class="breadcrumb"><a href="home.html">Home</a> / <a href="resources.html">Resources</a> / Webinars</nav>
-      <h1>Our Webinars (KNCV Webinar Series)</h1>
-      <p class="lead" style="margin-top:16px">Watch recorded expert presentations, download slide decks, and register for upcoming live technical briefings hosted by KNCV and global TB partners.</p>
+      <h1>Webinars</h1>
+      <p class="lead" style="margin-top:16px">KNCV is continuously producing webinars with the aim to facilitate knowledge and experience exchange on all TB- related thematic areas. The webinars will be developed and presented in close collaboration with field implementers (NTP and other technical partners), international TB technical agencies and donors, and civil society organizations.</p>
     </div>
   </section>
 
   <!-- 2. WEBINARS SECTION -->
-  <section class="section-white annot" data-note="02 · Featured webinar & upcoming live sessions" style="padding-top:32px">
+  <section class="section-white annot" data-note="02 · Webinar archive &amp; recordings" style="padding-top:32px">
     <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <span class="eyebrow">Live &amp; Recorded Briefings</span>
-          <h2>Featured &amp; Upcoming Sessions</h2>
-          <p>Join our interactive technical sessions or catch up on past clinical panels.</p>
-        </div>
-        <div class="tabs" id="webinar-tabs" role="tablist" aria-label="Filter webinars by format">
-          <button type="button" role="tab" aria-selected="true" tabindex="0" class="active" data-webinar-filter="all">All Webinars</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-webinar-filter="upcoming">Upcoming</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-webinar-filter="recordings">Recordings</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-webinar-filter="slides">Slide Decks</button>
+      <!-- Archive Grid (25 Webinars across 3 pages) -->
+      <div class="webinar-toolbar reveal">
+        <h2 id="webinar-archive-heading" style="margin:0;font-size:clamp(22px, 2.4vw, 28px)">Webinars</h2>
+        <div class="webinar-search" role="search">
+          <svg class="webinar-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="webinar-search-input" placeholder="Search webinars by title, topic, or date…" aria-label="Search webinars" autocomplete="off">
+          <button type="button" class="webinar-search-clear" id="webinar-search-clear" aria-label="Clear search" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
-
-      <div class="split reveal" id="webinar-featured-split" style="align-items:stretch;margin-bottom:56px">
-        <!-- Featured Recording -->
-        <div class="card" style="padding:0;overflow:hidden" data-webinar-item="recordings slides">
-          <div class="trailer-frame" style="margin-top:0;border:0;border-bottom:1px solid var(--line)">
-            <img src="assets/img/hub-webinars.jpg" alt="Featured Webinar: Optimizing 6-Month BPaLM/BPaL Regimens for DR-TB" style="object-position:center 30%">
-            <button type="button" class="trailer-play-btn js-resource-modal" aria-label="Watch Recording · 58:00: Optimizing 6-Month BPaLM/BPaL Regimens for DR-TB" data-modal-title="Webinar Recording · Optimizing 6-Month BPaLM/BPaL Regimens" data-modal-desc="58-minute recorded clinical symposium featuring KNCV TB Plus DR-TB specialists discussing patient eligibility, linezolid dose adjustments, and active drug safety monitoring.">
-              <span class="trailer-play-icon">Watch recording · 58:00 →</span>
-            </button>
-          </div>
-          <div class="card-body">
-            <div class="meta"><span class="tag solid">Featured Recording</span><span class="muted small">Recorded 18 Oct 2026 · 58 mins</span></div>
-            <h3>Optimizing 6-Month BPaLM/BPaL Regimens for DR-TB</h3>
-            <p>Expert panel discussion with KNCV TB Plus technical leads on practical field implementation, safety monitoring, and patient counseling.</p>
-            <div class="meta" style="margin-top:16px">
-              <a class="btn btn-secondary btn-sm js-resource-modal" href="#watch-bpalm" data-modal-title="Webinar Recording · Optimizing 6-Month BPaLM/BPaL Regimens" data-modal-desc="Streaming full 58-minute clinical webinar recording with English, French, and Spanish captions.">Watch recording →</a>
-              <a class="btn btn-ghost btn-sm js-resource-modal" href="#slides-bpalm" data-modal-title="Slide Deck · Optimizing 6-Month BPaLM/BPaL Regimens (PDF · 3.4 MB)" data-modal-desc="Complete 42-slide presentation deck including clinical eligibility tables and aDSM reporting templates.">Download slides (PDF) →</a>
-              <a class="btn btn-ghost btn-sm js-resource-modal" href="#qa-bpalm" data-modal-title="Q&A Summary · BPaLM/BPaL Clinical Symposium (PDF · 620 KB)" data-modal-desc="Written responses from KNCV clinical faculty to 28 practitioner questions on neuropathy management and baseline testing.">Q&amp;A summary (PDF) →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Upcoming & Past Editorial Sessions -->
-        <div class="grid" style="gap:28px">
-          <div class="feature" data-webinar-item="upcoming">
-            <div class="meta"><span class="tag solid">Upcoming Live Session</span><span class="small muted">12 November 2026 · 14:00 CET · Zoom Live</span></div>
-            <h3 style="margin-top:12px;font-size:20px">Digital Adherence Technologies in High-Burden Settings</h3>
-            <p class="small" style="margin-top:8px">Global DAT Task Force panel on scaling up smart pillboxes and video-supported treatment across decentralized clinics.</p>
-            <a class="btn btn-primary btn-sm js-resource-modal" href="#register-dat-webinar" style="margin-top:16px" data-modal-title="Webinar Registration · Digital Adherence Technologies" data-modal-desc="Register for the live KNCV & Global DAT Task Force briefing on 12 November 2026 at 14:00 CET. Calendar invitation and Zoom link are sent immediately upon registration.">Register for free →</a>
-          </div>
-
-          <div class="feature" data-webinar-item="recordings slides">
-            <div class="meta"><span class="tag">Past Recording &amp; Slides</span><span class="small muted">24 September 2026 · 45:00 · Slide deck included</span></div>
-            <h3 style="margin-top:12px;font-size:20px">People-Centred TB Service Delivery in Primary Care</h3>
-            <p class="small" style="margin-top:8px">Integrating patient counseling with community support and psychosocial services.</p>
-            <a class="link-arrow small js-resource-modal" href="#details-pcf-webinar" style="margin-top:12px" data-modal-title="Webinar Archive · People-Centred TB Service Delivery" data-modal-desc="Includes the 45-minute video recording and downloadable 30-slide PDF presentation on primary care psychosocial support.">View details &amp; slides →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Archive Grid (6 Editorial Archive Cards) -->
-      <h2 class="reveal" id="webinar-archive-heading" style="margin:48px 0 24px;font-size:clamp(22px, 2.4vw, 28px)">Webinar Archive &amp; Recordings</h2>
+      <p id="webinar-search-status" class="small muted" role="status" aria-live="polite" hidden style="margin:0 0 20px"></p>
       <div class="grid g3 reveal" id="webinar-archive-grid">
-        <a class="card js-resource-modal" href="#archive-1" data-webinar-item="recordings slides" data-modal-title="Webinar Recording · Rapid Molecular Testing in Hard-to-Reach Areas" data-modal-desc="42-minute technical session on solar-powered GeneXpert and Truenat deployments, specimen transport, and quality assurance.">
+        <a class="card" href="webinar-accelerating-progress-towards-ending-tb-through-who-multisectoral-accountability.html" data-page-group="1">
           <div class="card-thumb">
-            <img src="assets/img/course-1-diagnosis.jpg" alt="Rapid Molecular Testing" style="object-position:center 25%">
-            <span class="card-badge-video">42:10</span>
+            <img src="assets/img/webinars/webinar-01.jpg" alt="Accelerating progress towards ending TB through the WHO Multisectoral Accountability Framework (MAF-TB): Country experiences and implementation lessons" loading="lazy">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Diagnosis</span></div>
-            <h3>Rapid Molecular Testing in Hard-to-Reach Areas</h3>
-            <p class="small muted">GeneXpert and Truenat battery setups and peripheral laboratory workflows.</p>
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Accelerating progress towards ending TB through the WHO Multisectoral Accountability Framework (MAF-TB): Country experiences and implementation lessons</h3>
+            <p class="small muted">This webinar was conducted on November 9, 2026, in collaboration by the WHO Department for HIV, TB, Hepatitis and STIs and the Knowledge and Capacity Exchange Team at KNCV Tuberculosis Foundation to learn from country experiences, explore practical approaches to implementing MAF-TB.</p>
           </div>
-          <div class="card-foot"><span>Jul 2026</span><span class="link-arrow">Watch →</span></div>
+          <div class="card-foot"><span>October 27, 2026</span><span class="link-arrow">Watch →</span></div>
         </a>
 
-        <a class="card js-resource-modal" href="#archive-2" data-webinar-item="recordings" data-modal-title="Webinar Recording · Community-Led Monitoring for TB Care" data-modal-desc="55-minute panel on empowering civil society and local advocacy groups to monitor facility readiness and reduce stigma.">
+        <a class="card" href="webinar-strengthening-active-drug-safety-monitoring-and-management-adsm-dr-tb-care.html" data-page-group="1">
           <div class="card-thumb">
-            <img src="assets/img/hub-people-centred.jpg" alt="Community-Led Monitoring" style="object-position:center 20%">
-            <span class="card-badge-video">55:00</span>
+            <img src="assets/img/webinars/webinar-02.jpg" alt="Patients in vietnam at pharmacy window" loading="lazy">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Community</span></div>
-            <h3>Community-Led Monitoring for TB Care</h3>
-            <p class="small muted">Empowering local advocacy groups and civil society scorecards.</p>
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Strengthening Active Drug Safety Monitoring and Management (aDSM) in DR-TB care: Building resilient and sustainable safety monitoring systems</h3>
+            <p class="small muted">This webinar was held on 28 of October, 2026 This webinar is part of the Unitaid-funded project ASCENT DR-TB led by KNCV Tuberculosis Foundation.</p>
           </div>
-          <div class="card-foot"><span>Jun 2026</span><span class="link-arrow">Watch →</span></div>
+          <div class="card-foot"><span>October 19, 2026</span><span class="link-arrow">Watch →</span></div>
         </a>
 
-        <a class="card js-resource-modal" href="#archive-3" data-webinar-item="recordings slides" data-modal-title="Webinar Recording · Using Routine TB Data for Programme Quality" data-modal-desc="38-minute walkthrough of DHIS2 surveillance dashboards, cascade-of-care analysis, and quarterly district data reviews.">
+        <a class="card" href="webinar-policy-impact-advancing-dr-tb-prevention-diagnosis-and-access-through-community.html" data-page-group="1">
           <div class="card-thumb">
-            <img src="assets/img/course-4-data.jpg" alt="Routine TB Data for Quality" style="object-position:center 25%">
-            <span class="card-badge-video">38:15</span>
+            <img src="assets/img/webinars/webinar-03.jpg" alt="Filipina woman and her son sitting and smiling." loading="lazy">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Data</span></div>
-            <h3>Using Routine TB Data for Programme Quality</h3>
-            <p class="small muted">DHIS2 dashboards, quarterly reviews, and cascade indicators.</p>
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>From policy to impact: Advancing DR-TB prevention, diagnosis and access through community and market solutions</h3>
+            <p class="small muted">The webinar was held on 14 of October, 2026 This webinar is part of the Unitaid-funded project ASCENT DR-TB led by KNCV Tuberculosis Foundation.</p>
           </div>
-          <div class="card-foot"><span>May 2026</span><span class="link-arrow">Watch →</span></div>
+          <div class="card-foot"><span>October 7, 2026</span><span class="link-arrow">Watch →</span></div>
         </a>
 
-        <a class="card js-resource-modal" href="#archive-4" data-webinar-item="recordings slides" data-modal-title="Webinar Recording · Financing Transition to Short-course DR-TB" data-modal-desc="49-minute health economics briefing on cost-effectiveness, domestic budget planning, and Global Fund grant reprogramming.">
+        <a class="card" href="webinar-advancing-adsm-dr-tb-experiences-and-best-practices-field.html" data-page-group="1">
           <div class="card-thumb">
-            <img src="assets/img/course-6-leadership.jpg" alt="Financing Transition" style="object-position:center 20%">
-            <span class="card-badge-video">49:30</span>
+            <img src="assets/img/webinars/webinar-04.jpg" alt="Two nigerian men in traditional clothes wearing facemasks in registry at health center" loading="lazy">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Policy</span></div>
-            <h3>Financing Transition to Short-course DR-TB</h3>
-            <p class="small muted">Cost-effectiveness, procurement, and Global Fund grant support.</p>
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Advancing aDSM for DR-TB: Experiences and best practices from the field</h3>
+            <p class="small muted">This webinar was held on 7 of October, 2026 This webinar is part of the Unitaid-funded project ASCENT DR-TB led by KNCV Tuberculosis Foundation.</p>
           </div>
-          <div class="card-foot"><span>Apr 2026</span><span class="link-arrow">Watch →</span></div>
+          <div class="card-foot"><span>September 28, 2026</span><span class="link-arrow">Watch →</span></div>
         </a>
 
-        <a class="card js-resource-modal" href="#archive-5" data-webinar-item="recordings slides" data-modal-title="Webinar Recording · Simple One-Step (SOS) Stool Testing for Childhood TB" data-modal-desc="46-minute laboratory demonstration of non-invasive paediatric stool specimen processing on Xpert MTB/RIF Ultra.">
+        <a class="card" href="webinar-operationalising-social-protection-tb-care-and-management.html" data-page-group="1">
           <div class="card-thumb">
-            <img src="assets/img/hub-stool-testing.jpg" alt="Simple One-Step Stool Testing for Childhood TB" style="object-position:center 20%">
-            <span class="card-badge-video">46:20</span>
+            <img src="assets/img/webinars/webinar-05.jpg" alt="Operationalising Social Protection for TB Care and Management: Implementation and Policy Lessons" loading="lazy">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Paediatric</span></div>
-            <h3>Simple One-Step (SOS) Stool Testing for Childhood TB</h3>
-            <p class="small muted">Non-invasive paediatric molecular diagnosis without centrifugation.</p>
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Operationalising Social Protection for TB Care and Management: Implementation and Policy Lessons</h3>
+            <p class="small muted">KNCV hosted an opportunity to learn how social protection can help make tuberculosis (TB) care more accessible, equitable and person-centred . 5 of August, 2026 Webinar Recording Available Soon!</p>
           </div>
-          <div class="card-foot"><span>Mar 2026</span><span class="link-arrow">Watch →</span></div>
+          <div class="card-foot"><span>July 10, 2026</span><span class="link-arrow">Watch →</span></div>
         </a>
 
-        <a class="card js-resource-modal" href="#archive-6" data-webinar-item="recordings slides" data-modal-title="Webinar Recording · AI-Powered Chest X-Ray Triage (CAD4TB) in Mobile Vans" data-modal-desc="51-minute operational symposium on active case finding using portable digital X-ray systems and artificial intelligence triage.">
+        <a class="card" href="webinar-using-digital-storytelling-and-ai-active-drug-safety-monitoring-tuberculosis-care.html" data-page-group="1">
           <div class="card-thumb">
-            <img src="assets/img/hero-knowledge-exchange.jpg" alt="AI-Powered Chest X-Ray Triage (CAD4TB)" style="object-position:center 25%">
-            <span class="card-badge-video">51:45</span>
+            <img src="assets/img/webinars/webinar-06.png" alt="Using Digital Storytelling and AI for Active Drug Safety Monitoring in Tuberculosis Care" loading="lazy">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Innovation</span></div>
-            <h3>AI-Powered Chest X-Ray Triage (CAD4TB) in Mobile Vans</h3>
-            <p class="small muted">Threshold calibration and active case-finding workflows.</p>
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Using Digital Storytelling and AI for Active Drug Safety Monitoring in Tuberculosis Care</h3>
+            <p class="small muted">Treatment Action Group (TAG) and KNCV presented the webinar: Using Digital Storytelling and AI for Active Drug Safety Monitoring in Tuberculosis Care</p>
           </div>
-          <div class="card-foot"><span>Feb 2026</span><span class="link-arrow">Watch →</span></div>
+          <div class="card-foot"><span>May 26, 2026</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-changing-mindset-dr-tb-preventive-therapy-non-sputum-testing.html" data-page-group="1">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-07.png" alt="Changing the mindset: DR-TB Preventive therapy &amp; Non-Sputum Testing" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Changing the mindset: DR-TB Preventive therapy &amp; Non-Sputum Testing</h3>
+            <p class="small muted">In celebration of World TB Day 2026 KNCV Philippines and KNCV Tuberculosis Foundation hosted a webinar on DR-TB Preventive Therapy and Non-Sputum TB Testing under the Unitaid-funded project ASCENT-DRTB.</p>
+          </div>
+          <div class="card-foot"><span>April 22, 2026</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-what-tb-treatment-advocates-need-know-about-active-tb-drug-safety-monitoring-and.html" data-page-group="1">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-08.png" alt="What TB Treatment advocates need to Know about active TB Drug Safety Monitoring and Management and Pharmacovigilance?" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>What TB Treatment advocates need to Know about active TB Drug Safety Monitoring and Management and Pharmacovigilance?</h3>
+            <p class="small muted">This webinar was brought by Treatment Action Group (TAG) to provide TB advocates, people with TB, and community treatment supporters with the basics of monitoring and management of newer TB treatments, identifying common side effects, and recognizing patient safety during treatment. This webinar is part of Unitaid-funded and KNCV-led ASCENT DR-TB Project.</p>
+          </div>
+          <div class="card-foot"><span>April 1, 2026</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-tb-elimination-are-we-track-global-health-rounds-masterclass-2026.html" data-page-group="1">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-09.png" alt="TB Elimination: Are We on Track? - Global Health Rounds Masterclass 2026" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>TB Elimination: Are We on Track? - Global Health Rounds Masterclass 2026</h3>
+            <p class="small muted">To mark World TB Day (24 March), the Knowledge Centre Global Health (KCGH) , in collaboration with KNCV Tuberculosis Foundation and OIG,hosted a four-part online Global Health Rounds Masterclass dedicated to tuberculosis elimination. Despite decades of progress, tuberculosis remains a major global health challenge. This series critically examined whether current strategies are sufficient to achieve sustainable TB elimination.</p>
+          </div>
+          <div class="card-foot"><span>March 9, 2026</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-enhancing-tb-service-delivery-children-and-adolescents-through-collaborative.html" data-page-group="1">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-10.jpg" alt="Enhancing TB service delivery for children and adolescents through collaborative experience sharing" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Enhancing TB service delivery for children and adolescents through collaborative experience sharing</h3>
+            <p class="small muted">KNCV TB Plus in collaboration with the Child and Adolescent TB Working Group had the honor to host a webinar on enhancing TB service delivery for children and adolescents through collaborative experience sharing.</p>
+          </div>
+          <div class="card-foot"><span>December 18, 2025</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-dissemination-self-assessment-results-and-sharing-best-practices-improve-tb.html" data-page-group="1">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-11.jpg" alt="Dissemination of self-assessment results and sharing of best practices to improve TB service delivery for children and adolescents" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Dissemination of self-assessment results and sharing of best practices to improve TB service delivery for children and adolescents</h3>
+            <p class="small muted">KNCV TB Plus in collaboration with the Child and Adolescent TB Working Group had the honor to host a webinar on the dissemination of self-assessment results and sharing of best practices to improve TB service delivery for children and adolescents.</p>
+          </div>
+          <div class="card-foot"><span>October 15, 2025</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-accelerating-uptake-latest-who-recommendations-tb-children-and-adolescents-and.html" data-page-group="1">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-12.jpg" alt="Accelerating the uptake of latest WHO recommendations on TB in children and adolescents and the use of KNCV benchmarking and planning tool" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Accelerating the uptake of latest WHO recommendations on TB in children and adolescents and the use of KNCV benchmarking and planning tool</h3>
+            <p class="small muted">KNCV TB Plus in collaboration with the Child and Adolescent TB Working Group had the honor to host a webinar on the update of the latest WHO recommendations on TB in children and adolescents.</p>
+          </div>
+          <div class="card-foot"><span>June 17, 2025</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-building-stronger-health-systems-sub-saharan-africa.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-13.png" alt="Building Stronger Health Systems in Sub-Saharan Africa" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Building Stronger Health Systems in Sub-Saharan Africa</h3>
+            <p class="small muted">During World TB Week, on March 26, we conducted the webinar "Building Stronger Health Systems in Sub-Saharan Africa: Patient-Centered Care and Multi-Disease Integration".</p>
+          </div>
+          <div class="card-foot"><span>March 31, 2025</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-lessons-learned-sos-stool-based-testing-tb-diagnosis.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-14.png" alt="Lessons learned on SOS Stool-based testing for TB diagnosis" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Lessons learned on SOS Stool-based testing for TB diagnosis</h3>
+            <p class="small muted">On Thursday 16 of January, World Health Organization - South East Asia Regional Office (WHO-SEARO) and KNCV Tuberculosis Foundation hosted a webinar on the lessons learned on SOS stool-based testing for TB diagnosis to exchange knowledge and expertise among professionals in the field.</p>
+          </div>
+          <div class="card-foot"><span>January 20, 2025</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-webinar-untangling-tb-stigma.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-15.jpg" alt="Untangling TB Stigma" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Untangling TB Stigma</h3>
+            <p class="small muted">On Human Rights Day, December 10, KNCV Tuberculosis Foundation hosted the webinar Untangling TB Stigma, focusing on the fundamentals of health-related stigma and its association with tuberculosis (TB).</p>
+          </div>
+          <div class="card-foot"><span>December 12, 2024</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-implementing-shorter-tpt-regimens-experience-indonesia-ethiopia-and-tanzania.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-16.png" alt="Implementing shorter TPT regimens, the experience of Indonesia, Ethiopia and Tanzania" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Implementing shorter TPT regimens, the experience of Indonesia, Ethiopia and Tanzania</h3>
+            <p class="small muted">When implementing shorter TPT regimens, the experience of Indonesia, Ethiopia and Tanzania, as pioneers in this strategy, serve as a vital learning opportunity for expanding TPT uptake globally.</p>
+          </div>
+          <div class="card-foot"><span>September 18, 2024</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-learnings-nigerian-experience-operating-genexpertr-challenging-settings.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-17.png" alt="Learnings from the Nigerian Experience: Operating GeneXpert® in challenging settings" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Learnings from the Nigerian Experience: Operating GeneXpert® in challenging settings</h3>
+            <p class="small muted">On July 2nd we hosted a webinar on Lessons Learned from the Nigerian Experience Operating GeneXpert® in Challenging Settings.</p>
+          </div>
+          <div class="card-foot"><span>July 9, 2024</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-digital-adherence-webinar-invitation.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-18.png" alt="Digital Adherence Technologies Webinar Series" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Digital Adherence Technologies Webinar Series</h3>
+            <p class="small muted">In alignment with of our collective actions towards ending TB, KNCV standing as the Secretariat of The Global DAT Task Force, invites you to visit the Global DAT Taskforce Learning Hub, designed to cater to a diverse and influential audience at the intersection of digital health, adherence technologies and the TB care cascade.</p>
+          </div>
+          <div class="card-foot"><span>March 24, 2024</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-stigma-reduction-intervention-hcws-webinar-introduction-allies-approach.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-19.png" alt="Stigma Reduction Intervention for HCWs webinar: Introduction to Allies Approach" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Stigma Reduction Intervention for HCWs webinar: Introduction to Allies Approach</h3>
+            <p class="small muted">KNCV hosted The Stigma Reduction Intervention for HCWs webinar: Introduction to Allies Approach on 14 September, 2023. The Allies Approach is designed as a stigma reduction intervention package for people working in healthcare provision for tuberculosis (TB).</p>
+          </div>
+          <div class="card-foot"><span>August 3, 2023</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-people-centred-framework-tb-programming-webinar-showcasing.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-20.jpg" alt="The People-Centred Framework for TB Programming – Webinar showcasing" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>The People-Centred Framework for TB Programming – Webinar showcasing</h3>
+            <p class="small muted">On Thursday 2 nd September 2021, KNCV hosted a webinar to officially launch and showcase the new People-Centred Framework (PCF) for TB programming knowledge hub and gave a sneak-preview of the new PCF data analytics tool plug-in for DHIS2 (“dashboard”).</p>
+          </div>
+          <div class="card-foot"><span>September 13, 2021</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-webinar-people-centred-framework-knowledge-hub.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-21.jpg" alt="People-Centred Framework Knowledge Hub" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>People-Centred Framework Knowledge Hub</h3>
+            <p class="small muted">On September 2, at 2 pm CEST a webinar was held to showcase the People-Centred Framework (PCF) Knowledge Hub. The People-Centred Framework for tuberculosis (TB) programming was developed to provide countries with the necessary tools and approaches to optimize their National Strategic Plans in line with the End TB Strategy, Sustainable Development Goals and country commitments.</p>
+          </div>
+          <div class="card-foot"><span>August 25, 2021</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-summary-kncv-webinar-impact-covid-19-hear-perspective-tbmdr-tb-patients-and-front.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-22.jpg" alt="Impact of COVID-19: Hear the perspective of people with TB/MDR-TB and frontline healthcare workers" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Impact of COVID-19: Hear the perspective of people with TB/MDR-TB and frontline healthcare workers</h3>
+            <p class="small muted">On Thursday July 16, 2020 KNCV held the webinar "Contact Investigation for COVID-19: Lessons from TB Control Programs".</p>
+          </div>
+          <div class="card-foot"><span>July 22, 2020</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-summary-video-kncv-webinar-contact-investigation-covid-19-lessons-tb-control-programs.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-23.jpg" alt="Contact Investigation for COVID-19: Lessons from TB Control Programs – Part 2" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Contact Investigation for COVID-19: Lessons from TB Control Programs – Part 2</h3>
+            <p class="small muted">On July 2, 2020, KNCV held the webinar "Contact Investigation for COVID-19: Lessons from TB Control Programs – Part 2"</p>
+          </div>
+          <div class="card-foot"><span>July 13, 2020</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-summary-kncv-webinar-contact-investigation-covid-19-lessons-tb-control-programs.html" data-page-group="2" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-24.jpg" alt="Contact Investigation for COVID-19: Lessons from TB Control Programs" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Contact Investigation for COVID-19: Lessons from TB Control Programs</h3>
+            <p class="small muted">On 25 June 2020 KNCV held the webinar "Contact Investigation for COVID-19: Lessons from TB Control Programs".</p>
+          </div>
+          <div class="card-foot"><span>July 3, 2020</span><span class="link-arrow">Watch →</span></div>
+        </a>
+
+        <a class="card" href="webinar-summary-and-link-kncv-webinar-infection-prevention-and-control-covid-19.html" data-page-group="3" hidden style="display:none">
+          <div class="card-thumb">
+            <img src="assets/img/webinars/webinar-25.jpg" alt="Infection prevention and control for COVID-19" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Infection prevention and control for COVID-19</h3>
+            <p class="small muted">On 18 June 2020 KNCV held the webinar "Infection prevention and control for COVID-19 and other acute respiratory infections".</p>
+          </div>
+          <div class="card-foot"><span>June 25, 2020</span><span class="link-arrow">Watch →</span></div>
         </a>
       </div>
 
-      <nav class="pagination reveal" id="webinar-archive-pagination" aria-label="Pagination" style="margin-top:40px"><a href="#webinar-archive-grid" aria-label="Previous page">‹</a><a class="active" href="#webinar-archive-grid" aria-current="page">1</a><a href="#webinar-archive-grid">2</a><a href="#webinar-archive-grid">3</a><a href="#webinar-archive-grid" aria-label="Next page">›</a></nav>
+      <div id="webinar-search-empty" hidden style="text-align:center;padding:48px 24px;border:1px solid var(--border);background:var(--fill);margin-top:8px">
+        <p style="margin:0 0 16px;font-weight:700">No webinars matched your search.</p>
+        <button type="button" class="btn btn-secondary" id="webinar-search-reset">Clear search</button>
+      </div>
+
+      <nav class="pagination reveal" id="webinar-archive-pagination" aria-label="Pagination" style="margin-top:40px"><a href="#webinar-archive-grid" data-page-action="prev" aria-label="Previous page">‹</a><a class="active" href="#webinar-archive-grid" data-page-target="1" aria-current="page">1</a><a href="#webinar-archive-grid" data-page-target="2">2</a><a href="#webinar-archive-grid" data-page-target="3">3</a><a href="#webinar-archive-grid" data-page-action="next" aria-label="Next page">›</a></nav>
     </div>
   </section>
 
@@ -167,5 +444,113 @@
   </section>
 </main>
 <script src="assets/layout.js"></script>
+<script>
+(function(){
+  var grid = document.getElementById("webinar-archive-grid");
+  var nav = document.getElementById("webinar-archive-pagination");
+  var searchInput = document.getElementById("webinar-search-input");
+  var clearBtn = document.getElementById("webinar-search-clear");
+  var resetBtn = document.getElementById("webinar-search-reset");
+  var statusEl = document.getElementById("webinar-search-status");
+  var emptyEl = document.getElementById("webinar-search-empty");
+  if (!grid || !nav) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-page-group]"));
+  var cardTexts = cards.map(function(card) {
+    return (card.textContent || "").toLowerCase().replace(/\s+/g, " ").trim();
+  });
+  var pageLinks = Array.prototype.slice.call(nav.querySelectorAll("[data-page-target]"));
+  var totalPages = pageLinks.length;
+  var currentPage = 1;
+
+  function showPage(page, scrollToGrid) {
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    cards.forEach(function(card) {
+      var p = parseInt(card.getAttribute("data-page-group"), 10);
+      var isHidden = (p !== currentPage);
+      card.hidden = isHidden;
+      card.style.display = isHidden ? "none" : "";
+    });
+    pageLinks.forEach(function(link) {
+      var p = parseInt(link.getAttribute("data-page-target"), 10);
+      if (p === currentPage) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.classList.remove("active");
+        link.removeAttribute("aria-current");
+      }
+    });
+    if (scrollToGrid) {
+      var heading = document.getElementById("webinar-archive-heading");
+      if (heading) heading.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function applySearch() {
+    var raw = searchInput ? searchInput.value.trim() : "";
+    var query = raw.toLowerCase();
+    if (clearBtn) clearBtn.hidden = !raw;
+
+    if (!query) {
+      if (statusEl) { statusEl.hidden = true; statusEl.textContent = ""; }
+      if (emptyEl) emptyEl.hidden = true;
+      nav.hidden = false;
+      nav.style.display = "";
+      showPage(currentPage, false);
+      return;
+    }
+
+    var terms = query.split(/\s+/).filter(Boolean);
+    var matchCount = 0;
+    cards.forEach(function(card, idx) {
+      var hay = cardTexts[idx];
+      var matches = terms.every(function(t) { return hay.indexOf(t) !== -1; });
+      card.hidden = !matches;
+      card.style.display = matches ? "" : "none";
+      if (matches) matchCount++;
+    });
+
+    nav.hidden = true;
+    nav.style.display = "none";
+    if (statusEl) {
+      statusEl.hidden = false;
+      statusEl.textContent = "Showing " + matchCount + " of " + cards.length + " webinars for \"" + raw + "\"";
+    }
+    if (emptyEl) emptyEl.hidden = (matchCount > 0);
+  }
+
+  function clearSearch() {
+    if (!searchInput) return;
+    searchInput.value = "";
+    applySearch();
+    searchInput.focus();
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applySearch);
+    searchInput.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && searchInput.value) {
+        e.preventDefault();
+        clearSearch();
+      }
+    });
+  }
+  if (clearBtn) clearBtn.addEventListener("click", clearSearch);
+  if (resetBtn) resetBtn.addEventListener("click", clearSearch);
+
+  nav.addEventListener("click", function(e) {
+    var link = e.target.closest("a");
+    if (!link) return;
+    e.preventDefault();
+    var target = link.getAttribute("data-page-target");
+    var action = link.getAttribute("data-page-action");
+    if (target) showPage(parseInt(target, 10), true);
+    else if (action === "prev" && currentPage > 1) showPage(currentPage - 1, true);
+    else if (action === "next" && currentPage < totalPages) showPage(currentPage + 1, true);
+  });
+})();
+</script>
 </body>
 </html>

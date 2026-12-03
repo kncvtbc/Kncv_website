@@ -1,0 +1,1045 @@
+/* ==========================================================================
+   KNCV TB Plus — Individual Webinar Detail Pages Editorial Design System
+   Scoped exclusively to webinar-*.html pages. Does not alter site-wide CSS.
+   Brand tokens inherited from assets/wireframe.css:
+   - Primary Ink:    #1C1D1B (--kncv-black)
+   - Brand Accent:   #E4032E (--kncv-red) / #B80225 (--kncv-red-hover)
+   - Surfaces:       #FFFFFF, #F6F5F1 (Warm Editorial Stone), #1C1D1B (Dossier)
+   ========================================================================== */
+
+/* ---------- 1. Reading Progress Hairline ---------- */
+.wd-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1200;
+  background: transparent;
+  pointer-events: none;
+}
+.wd-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--kncv-red, #E4032E);
+  transition: width 0.08s linear;
+}
+
+/* ---------- 2. Subtle Entrance Motion ---------- */
+@keyframes wdFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.wd-fade {
+  animation: wdFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.wd-fade-delay {
+  animation: wdFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd-fade,
+  .wd-fade-delay {
+    animation: none;
+  }
+  .wd-progress-bar {
+    transition: none;
+  }
+}
+
+/* ---------- 3. Shared Breadcrumb & Meta Bar ---------- */
+.wd-hero {
+  position: relative;
+  border-bottom: 1px solid #E2E2DE;
+  padding: 36px 0 56px;
+  background: #FFFFFF;
+  color: var(--kncv-black, #1C1D1B);
+}
+.wd-hero .container {
+  max-width: var(--max, 1200px);
+}
+.wd-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #52544F;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+.wd-breadcrumb a {
+  color: #52544F;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.wd-breadcrumb a:hover,
+.wd-breadcrumb a:focus-visible {
+  color: var(--kncv-red, #E4032E);
+  border-bottom-color: var(--kncv-red, #E4032E);
+}
+.wd-breadcrumb .wd-sep {
+  opacity: 0.45;
+  user-select: none;
+}
+.wd-breadcrumb .wd-crumb-current {
+  color: var(--kncv-black, #1C1D1B);
+  font-weight: 600;
+  max-width: 48ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wd-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: #52544F;
+}
+.wd-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kncv-red, #E4032E);
+}
+.wd-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--kncv-red, #E4032E);
+}
+.wd-meta-dot {
+  width: 3px;
+  height: 3px;
+  background: #A0A29D;
+  display: inline-block;
+}
+.wd-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+.wd-meta-item svg {
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+
+.wd-title {
+  font-family: var(--font-brand);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--kncv-black, #1C1D1B);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+.wd-lead {
+  font-size: clamp(16.5px, 1.35vw, 18.5px);
+  line-height: 1.68;
+  color: #3D3F3C;
+  margin: 0;
+  max-width: 64ch;
+}
+.wd-lead p {
+  margin: 0 0 12px;
+}
+.wd-lead p:last-child {
+  margin-bottom: 0;
+}
+.wd-lead a {
+  color: var(--kncv-red, #E4032E);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.wd-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 11px 22px;
+  background: var(--kncv-red, #E4032E);
+  color: #FFFFFF;
+  font-family: var(--font-brand);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid var(--kncv-red, #E4032E);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.wd-btn-primary:hover {
+  background: var(--kncv-red-hover, #B80225);
+  border-color: var(--kncv-red-hover, #B80225);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+.wd-btn-primary:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 3px;
+}
+
+.wd-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--kncv-black, #1C1D1B);
+  font-family: var(--font-brand);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid #D0D0CB;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+.wd-btn-ghost:hover {
+  border-color: var(--kncv-black, #1C1D1B);
+  background: #F6F5F1;
+}
+.wd-btn-ghost:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 2px;
+}
+
+/* ---------- 4. Framed Hero Media & Interactive Video Stage ---------- */
+.wd-media-frame {
+  margin: 0;
+  position: relative;
+  border: 1px solid #E2E2DE;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1C1D1B;
+}
+.wd-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wd-media-caption {
+  padding: 10px 14px;
+  background: #F6F5F1;
+  border-top: 1px solid #E2E2DE;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #52544F;
+}
+
+/* Interactive Video Screening Overlay */
+.wd-video-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #1C1D1B;
+  overflow: hidden;
+}
+.wd-video-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+.wd-video-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(28, 29, 27, 0.28);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #FFFFFF;
+  transition: background-color 0.2s ease;
+}
+.wd-video-trigger:hover {
+  background: rgba(28, 29, 27, 0.42);
+}
+.wd-video-trigger:hover .wd-play-circle {
+  transform: scale(1.06);
+  background: var(--kncv-red-hover, #B80225);
+}
+.wd-video-trigger:focus-visible {
+  outline: 3px solid var(--kncv-red, #E4032E);
+  outline-offset: -3px;
+}
+.wd-play-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--kncv-red, #E4032E);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.wd-play-label {
+  font-family: var(--font-brand);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  background: rgba(28, 29, 27, 0.86);
+  border-radius: 4px;
+}
+.wd-video-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ==========================================================================
+   5. FIVE DISTINCT EDITORIAL LAYOUT ARCHETYPES
+   ========================================================================== */
+
+/* --- VARIANT A: Editorial Split Stage (wd-layout-split) --- */
+.wd-layout-split .wd-hero {
+  background: #FFFFFF;
+  padding: 40px 0 60px;
+}
+.wd-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+}
+.wd-layout-split .wd-media-frame {
+  aspect-ratio: 4 / 3;
+}
+.wd-layout-split .wd-media-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 4px;
+  background: var(--kncv-red, #E4032E);
+  z-index: 2;
+}
+
+/* --- VARIANT B: Widescreen Editorial Feature (wd-layout-cinema) --- */
+.wd-layout-cinema .wd-hero {
+  background: #FFFFFF;
+  padding: 44px 0 56px;
+  border-bottom: 1px solid #E2E2DE;
+}
+.wd-cinema-head {
+  max-width: 860px;
+  margin: 0 auto 36px;
+  text-align: left;
+}
+.wd-layout-cinema .wd-title {
+  font-size: clamp(28px, 3.4vw, 42px);
+}
+.wd-cinema-media {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.wd-cinema-media .wd-media-frame {
+  aspect-ratio: 16 / 9;
+}
+
+/* --- VARIANT C: Dark Ink Executive Dossier (wd-layout-dossier) --- */
+.wd-layout-dossier .wd-hero {
+  background: #1C1D1B;
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--kncv-red, #E4032E);
+  padding: 44px 0 64px;
+}
+.wd-layout-dossier .wd-breadcrumb,
+.wd-layout-dossier .wd-breadcrumb a {
+  color: #C2C4BE;
+}
+.wd-layout-dossier .wd-breadcrumb a:hover {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+.wd-layout-dossier .wd-breadcrumb .wd-crumb-current {
+  color: #FFFFFF;
+}
+.wd-layout-dossier .wd-meta-row {
+  color: #C8CAC4;
+}
+.wd-layout-dossier .wd-kicker {
+  color: #FF4D6A;
+}
+.wd-layout-dossier .wd-kicker::before {
+  background: var(--kncv-red, #E4032E);
+}
+.wd-layout-dossier .wd-title {
+  color: #FFFFFF;
+}
+.wd-layout-dossier .wd-lead {
+  color: #E2E4DE;
+}
+.wd-layout-dossier .wd-lead a {
+  color: #FF6B81;
+}
+.wd-layout-dossier .wd-btn-ghost {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.wd-layout-dossier .wd-btn-ghost:hover {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+.wd-layout-dossier .wd-media-frame {
+  border-color: rgba(255, 255, 255, 0.14);
+  aspect-ratio: 4 / 3;
+}
+.wd-layout-dossier .wd-media-caption {
+  background: #262825;
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: #C8CAC4;
+}
+
+/* --- VARIANT D: Warm Stone Magazine Spread (wd-layout-brief) --- */
+.wd-layout-brief .wd-hero {
+  background: #F6F5F1;
+  border-bottom: 1px solid #E2E2DE;
+  padding: 40px 0 60px;
+}
+.wd-brief-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: center;
+}
+.wd-layout-brief .wd-media-frame {
+  aspect-ratio: 4 / 3;
+  background: #FFFFFF;
+}
+.wd-brief-jumpbar {
+  border-bottom: 1px solid #E2E2DE;
+  background: #FFFFFF;
+  position: sticky;
+  top: 72px;
+  z-index: 40;
+}
+.wd-brief-jumpbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 14px 0;
+  scrollbar-width: none;
+}
+.wd-brief-jumpbar-inner::-webkit-scrollbar {
+  display: none;
+}
+.wd-brief-jumpbar a {
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #52544F;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.wd-brief-jumpbar a:hover,
+.wd-brief-jumpbar a.is-active {
+  color: var(--kncv-red, #E4032E);
+  border-bottom-color: var(--kncv-red, #E4032E);
+}
+
+/* --- VARIANT E: Media-First Screening Room (wd-layout-spotlight) --- */
+.wd-layout-spotlight .wd-hero {
+  background: #FFFFFF;
+  padding: 40px 0 56px;
+}
+.wd-spotlight-stage {
+  max-width: 980px;
+  margin: 0 auto 36px;
+}
+.wd-spotlight-head {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.wd-layout-spotlight .wd-title {
+  font-size: clamp(26px, 3.1vw, 38px);
+}
+
+/* ==========================================================================
+   6. ARTICLE WORKSPACE, SIDEBAR & PROSE TYPOGRAPHY
+   ========================================================================== */
+.wd-body-section {
+  background: #FFFFFF;
+  padding: 64px 0 84px;
+}
+.wd-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 72px;
+  align-items: start;
+}
+.wd-workspace.wd-sidebar-left {
+  grid-template-columns: 272px minmax(0, 1fr);
+}
+.wd-workspace.wd-single-col {
+  grid-template-columns: minmax(0, 780px);
+  justify-content: center;
+}
+
+/* Sticky Editorial Sidebar */
+.wd-sidebar {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.wd-side-card {
+  border: 1px solid #E2E2DE;
+  border-radius: 6px;
+  padding: 22px;
+  background: #FFFFFF;
+}
+.wd-side-card.wd-side-stone {
+  background: #F6F5F1;
+}
+.wd-side-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #52544F;
+  margin: 0 0 14px;
+  display: block;
+}
+.wd-fact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wd-fact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E8E8E3;
+}
+.wd-fact-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.wd-fact-key {
+  font-size: 12px;
+  color: #666864;
+  font-weight: 600;
+}
+.wd-fact-val {
+  font-size: 14.5px;
+  color: var(--kncv-black, #1C1D1B);
+  font-weight: 600;
+}
+
+/* Table of Contents */
+.wd-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wd-toc-list a {
+  display: block;
+  padding: 7px 0 7px 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #52544F;
+  text-decoration: none;
+  border-left: 2px solid #E2E2DE;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.wd-toc-list a:hover {
+  color: var(--kncv-black, #1C1D1B);
+  border-left-color: #1C1D1B;
+}
+.wd-toc-list a.is-active {
+  color: var(--kncv-red, #E4032E);
+  border-left-color: var(--kncv-red, #E4032E);
+  font-weight: 700;
+}
+.wd-toc-list li.wd-toc-sub a {
+  padding-left: 22px;
+  font-size: 13px;
+}
+
+/* Editorial Prose Typography */
+.webinar-article-body {
+  font-family: var(--font-brand);
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: #262825;
+  max-width: 72ch;
+}
+.webinar-article-body > *:first-child {
+  margin-top: 0;
+}
+.webinar-article-body h2 {
+  font-size: clamp(21px, 2.1vw, 26px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--kncv-black, #1C1D1B);
+  margin: 48px 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EAEAE6;
+}
+.webinar-article-body h3 {
+  font-size: clamp(18px, 1.7vw, 21px);
+  font-weight: 700;
+  line-height: 1.32;
+  text-transform: none;
+  color: var(--kncv-black, #1C1D1B);
+  margin: 34px 0 12px;
+}
+.webinar-article-body h4 {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  text-transform: none;
+  color: var(--kncv-black, #1C1D1B);
+  margin: 26px 0 10px;
+}
+.webinar-article-body p {
+  margin: 0 0 18px;
+}
+.webinar-article-body strong,
+.webinar-article-body b {
+  color: var(--kncv-black, #1C1D1B);
+  font-weight: 700;
+}
+.webinar-article-body ul,
+.webinar-article-body ol {
+  margin: 0 0 22px;
+  padding-left: 22px;
+}
+.webinar-article-body li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+.webinar-article-body ul li::marker {
+  color: var(--kncv-red, #E4032E);
+}
+.webinar-article-body ol li::marker {
+  color: var(--kncv-black, #1C1D1B);
+  font-weight: 700;
+}
+.webinar-article-body a {
+  color: var(--kncv-red, #E4032E);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.15s ease;
+}
+.webinar-article-body a:hover {
+  color: var(--kncv-red-hover, #B80225);
+}
+.webinar-article-body a.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFFF;
+  background: var(--kncv-red, #E4032E);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 11px 20px;
+  margin: 10px 0 18px;
+  font-weight: 700;
+}
+.webinar-article-body a.btn:hover {
+  background: var(--kncv-red-hover, #B80225);
+  color: #FFFFFF;
+}
+.webinar-article-body img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 28px 0;
+  border-radius: 6px;
+  border: 1px solid #E2E2DE;
+}
+.webinar-article-body figure {
+  margin: 30px 0;
+}
+.webinar-article-body figcaption {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #52544F;
+  margin-top: 8px;
+}
+.webinar-article-body blockquote {
+  margin: 28px 0;
+  padding: 20px 24px;
+  border-left: 3px solid var(--kncv-red, #E4032E);
+  background: #F6F5F1;
+  border-radius: 0 6px 6px 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--kncv-black, #1C1D1B);
+}
+.webinar-article-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+.webinar-article-body hr {
+  border: 0;
+  border-top: 1px solid #E2E2DE;
+  margin: 36px 0;
+}
+.webinar-article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 26px 0;
+  font-size: 14.5px;
+  display: block;
+  overflow-x: auto;
+}
+.webinar-article-body th,
+.webinar-article-body td {
+  border: 1px solid #E2E2DE;
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+.webinar-article-body th {
+  background: #F6F5F1;
+  font-weight: 700;
+  color: var(--kncv-black, #1C1D1B);
+}
+.webinar-article-body iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #E2E2DE;
+  border-radius: 6px;
+  margin: 28px 0;
+}
+
+/* Clean Inline CTA Wrapper */
+.wd-inline-cta {
+  margin: 28px 0 32px;
+}
+.wd-inline-cta a.wd-btn-primary {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+/* Clean Downloadable Presentation / Document Rows (replaces glaring red bricks) */
+.wd-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 36px;
+}
+.wd-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  border: 1px solid #E2E2DE;
+  border-radius: 6px;
+  text-decoration: none !important;
+  color: var(--kncv-black, #1C1D1B) !important;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+.wd-file-row:hover {
+  border-color: var(--kncv-black, #1C1D1B);
+  background: #FAFAF8;
+  transform: translateY(-1px);
+}
+.wd-file-row:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 2px;
+}
+.wd-file-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.wd-file-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F6F5F1;
+  border: 1px solid #E2E2DE;
+  border-radius: 6px;
+  color: var(--kncv-red, #E4032E);
+}
+.wd-file-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--kncv-black, #1C1D1B);
+  word-break: break-word;
+}
+.wd-file-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.wd-file-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #52544F;
+  background: #F6F5F1;
+  border: 1px solid #E2E2DE;
+  border-radius: 4px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.wd-file-dl {
+  color: #52544F;
+  display: inline-flex;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+.wd-file-row:hover .wd-file-dl {
+  color: var(--kncv-red, #E4032E);
+  transform: translateY(1px);
+}
+
+/* Clean 2-Column Visual Resource Cards (replaces bulleted thumbnail lists) */
+.wd-resource-grid {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 28px 0 36px !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.wd-resource-grid li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.wd-resource-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #FFFFFF;
+  border: 1px solid #E2E2DE;
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none !important;
+  color: var(--kncv-black, #1C1D1B) !important;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.wd-resource-card:hover {
+  border-color: var(--kncv-black, #1C1D1B);
+  transform: translateY(-2px);
+}
+.wd-resource-card:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 2px;
+}
+.wd-resource-thumb {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: #F6F5F1;
+  border-bottom: 1px solid #EAEAE6;
+}
+.wd-resource-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  display: block;
+}
+.wd-resource-body {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--kncv-black, #1C1D1B);
+}
+.wd-resource-card:hover .wd-resource-body {
+  color: var(--kncv-red, #E4032E);
+}
+
+@media (max-width: 640px) {
+  .wd-resource-grid {
+    grid-template-columns: 1fr;
+  }
+  .wd-file-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .wd-file-meta {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid #F0F0EC;
+  }
+}
+
+/* ==========================================================================
+   7. BOTTOM WEBINAR SERIES NAVIGATION (PREV / ALL / NEXT)
+   ========================================================================== */
+.wd-series-nav {
+  background: #F6F5F1;
+  border-top: 1px solid #E2E2DE;
+  padding: 48px 0 56px;
+}
+.wd-series-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.wd-series-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  background: #FFFFFF;
+  border: 1px solid #E2E2DE;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--kncv-black, #1C1D1B);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.wd-series-link:hover {
+  border-color: var(--kncv-black, #1C1D1B);
+  transform: translateY(-2px);
+}
+.wd-series-link:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 2px;
+}
+.wd-series-link.wd-next {
+  text-align: right;
+  align-items: flex-end;
+}
+.wd-series-dir {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kncv-red, #E4032E);
+}
+.wd-series-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--kncv-black, #1C1D1B);
+}
+.wd-series-date {
+  font-size: 13px;
+  color: #666864;
+}
+.wd-series-footer {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE BREAKPOINTS (TABLET, MOBILE, 320px REFLOW)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .wd-split-grid,
+  .wd-brief-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .wd-workspace,
+  .wd-workspace.wd-sidebar-left {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .wd-sidebar {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .wd-hero {
+    padding: 28px 0 40px;
+  }
+  .wd-body-section {
+    padding: 36px 0 56px;
+  }
+  .wd-series-grid {
+    grid-template-columns: 1fr;
+  }
+  .wd-series-link.wd-next {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .wd-breadcrumb .wd-crumb-current {
+    max-width: 28ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .wd-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wd-btn-primary,
+  .wd-btn-ghost {
+    justify-content: center;
+    width: 100%;
+  }
+  .wd-play-circle {
+    width: 56px;
+    height: 56px;
+  }
+}

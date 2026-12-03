@@ -3,124 +3,360 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publications · KNCV Knowledge Exchange</title>
-<meta name="description" content="Scientific publications, peer-reviewed articles, policy briefs, and technical guidelines from KNCV Tuberculosis Foundation.">
+<meta name="description" content="Browse KNCV Tuberculosis Foundation annual scientific publications archives from 2020 to 2026.">
 <link rel="stylesheet" href="assets/wireframe.css">
+<style>
+/* Scoped Modern Editorial Styles for Publications Archive Page */
+.pub-hero {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E2DE;
+  padding: 40px 0 60px;
+}
+.pub-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+}
+.pub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kncv-red, #E4032E);
+  margin-bottom: 14px;
+}
+.pub-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--kncv-red, #E4032E);
+}
+.pub-hero h1 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  margin: 0 0 18px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pub-hero-media {
+  position: relative;
+  border: 1px solid #E2E2DE;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #F6F5F1;
+}
+.pub-hero-media::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 4px;
+  background: var(--kncv-red, #E4032E);
+  z-index: 2;
+}
+.pub-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+/* Annual Publications Archive Grid */
+.pub-archive-section {
+  background: #FFFFFF;
+  padding: 64px 0 80px;
+}
+.pub-archive-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #EAEAE6;
+}
+.pub-archive-head h2 {
+  font-size: clamp(22px, 2.3vw, 28px);
+  text-transform: none;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pub-archive-sub {
+  font-size: 14.5px;
+  color: #52544F;
+  margin: 4px 0 0;
+}
+
+.pub-year-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.pub-year-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 26px 24px;
+  background: #FFFFFF;
+  border: 1px solid #E2E2DE;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--kncv-black, #1C1D1B);
+  overflow: hidden;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.pub-year-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--kncv-red, #E4032E);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pub-year-card:hover {
+  border-color: var(--kncv-black, #1C1D1B);
+  background: #FAFAF8;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(28, 29, 27, 0.06);
+}
+.pub-year-card:hover::before {
+  transform: scaleX(1);
+}
+.pub-year-card:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 2px;
+}
+
+.pub-year-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pub-year-num {
+  font-family: var(--font-brand);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--kncv-black, #1C1D1B);
+  transition: color 0.18s ease;
+}
+.pub-year-card:hover .pub-year-num {
+  color: var(--kncv-red, #E4032E);
+}
+.pub-year-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FDF2F4;
+  color: #B80225;
+  border: 1px solid rgba(228, 3, 46, 0.2);
+}
+.pub-year-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #E2E2DE;
+  background: #F6F5F1;
+  color: var(--kncv-black, #1C1D1B);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.pub-year-card:hover .pub-year-arrow {
+  background: var(--kncv-red, #E4032E);
+  border-color: var(--kncv-red, #E4032E);
+  color: #FFFFFF;
+  transform: translateX(2px);
+}
+
+.pub-year-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pub-year-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pub-year-meta {
+  font-size: 13.5px;
+  color: #666864;
+}
+
+@media (max-width: 960px) {
+  .pub-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .pub-year-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .pub-hero {
+    padding: 28px 0 40px;
+  }
+  .pub-archive-section {
+    padding: 44px 0 60px;
+  }
+  .pub-year-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 <body data-page="publications" class="hide-notes">
 <main id="main-content" tabindex="-1">
-  <!-- 1. PAGE HERO -->
-  <section class="page-hero annot" data-note="01 · Publications header & breadcrumb">
+  <!-- 1. MODERN EDITORIAL HERO -->
+  <section class="pub-hero annot" data-note="01 · Publications header &amp; breadcrumb">
     <div class="container">
-      <nav class="breadcrumb"><a href="home.html">Home</a> / <a href="resources.html">Resources</a> / Publications</nav>
-      <h1>Our Publications</h1>
-      <p class="lead" style="margin-top:16px">Browse peer-reviewed journal papers, policy briefs, multi-country clinical guidelines, and annual programme reports published by KNCV TB Plus researchers and global collaborators.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom:24px"><a href="home.html">Home</a> / <a href="resources.html">Resources</a> / Publications</nav>
+      <div class="pub-hero-grid">
+        <div>
+          <span class="pub-kicker">Evidence &amp; Archive</span>
+          <h1>KNCV Publications</h1>
+          <p class="lead" style="margin-top:0">Browse peer-reviewed journal papers, policy briefs, multi-country clinical guidelines, and annual programme reports published by KNCV TB Plus researchers and global collaborators.</p>
+        </div>
+        <div class="pub-hero-media">
+          <img src="assets/img/publications/publications-hero.jpg" alt="KNCV Tuberculosis Foundation researchers reviewing scientific publications">
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 2. PUBLICATIONS LIST & FILTERS -->
-  <section id="publications" class="section-white annot" data-note="02 · Publications catalog & downloads" style="padding-top:32px">
+  <!-- 2. ANNUAL PUBLICATIONS ARCHIVE (2026 - 2020) -->
+  <section id="publications" class="pub-archive-section annot" data-note="02 · KNCV Publications by year">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="pub-archive-head">
         <div>
-          <span class="eyebrow">Evidence &amp; Research</span>
-          <h2>Research Papers, Briefs &amp; Guidelines</h2>
-          <p>Download open-access articles and technical documents.</p>
-        </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-          <label class="searchbox" style="min-width:260px">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-            <input type="search" id="pub-search" aria-label="Search publications by keyword or author" placeholder="Search title, author, journal…">
-          </label>
-          <select class="input" id="pub-sort" aria-label="Sort publications" style="width:185px">
-            <option value="newest">Sort: Newest</option>
-            <option value="downloads">Most downloaded</option>
-            <option value="topic">Topic (A-Z)</option>
-          </select>
+          <h2>Browse Publications by Year</h2>
+          <p class="pub-archive-sub">Select a year below to view the complete KNCV TB Plus publication catalogue.</p>
         </div>
       </div>
 
-      <div class="chips" id="pub-category-chips" role="group" aria-label="Filter publications by category" style="margin-bottom:32px">
-        <button type="button" class="chip active" data-pub-cat="all">All Publications (84)</button>
-        <button type="button" class="chip" data-pub-cat="peer-reviewed">Peer-Reviewed Papers</button>
-        <button type="button" class="chip" data-pub-cat="policy-brief">Policy Briefs</button>
-        <button type="button" class="chip" data-pub-cat="guidelines">Technical Guidelines</button>
-        <button type="button" class="chip" data-pub-cat="report">Annual Reports</button>
+      <div class="pub-year-grid" role="list">
+        <a class="pub-year-card" role="listitem" href="kncv-publications-2026.html">
+          <div class="pub-year-top">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="pub-year-num">2026</span>
+              <span class="pub-year-badge">Latest</span>
+            </div>
+            <span class="pub-year-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="pub-year-bottom">
+            <span class="pub-year-title">KNCV Publications 2026</span>
+            <span class="pub-year-meta">View 2026 research &amp; papers</span>
+          </div>
+        </a>
+
+        <a class="pub-year-card" role="listitem" href="kncv-publications-2025.html">
+          <div class="pub-year-top">
+            <span class="pub-year-num">2025</span>
+            <span class="pub-year-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="pub-year-bottom">
+            <span class="pub-year-title">KNCV Publications 2025</span>
+            <span class="pub-year-meta">View 2025 research &amp; papers</span>
+          </div>
+        </a>
+
+        <a class="pub-year-card" role="listitem" href="kncv-publications-2024.html">
+          <div class="pub-year-top">
+            <span class="pub-year-num">2024</span>
+            <span class="pub-year-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="pub-year-bottom">
+            <span class="pub-year-title">KNCV Publications 2024</span>
+            <span class="pub-year-meta">View 2024 research &amp; papers</span>
+          </div>
+        </a>
+
+        <a class="pub-year-card" role="listitem" href="kncv-publications-2023.html">
+          <div class="pub-year-top">
+            <span class="pub-year-num">2023</span>
+            <span class="pub-year-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="pub-year-bottom">
+            <span class="pub-year-title">KNCV Publications 2023</span>
+            <span class="pub-year-meta">View 2023 research &amp; papers</span>
+          </div>
+        </a>
+
+        <a class="pub-year-card" role="listitem" href="kncv-publications-2022.html">
+          <div class="pub-year-top">
+            <span class="pub-year-num">2022</span>
+            <span class="pub-year-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="pub-year-bottom">
+            <span class="pub-year-title">KNCV Publications 2022</span>
+            <span class="pub-year-meta">View 2022 research &amp; papers</span>
+          </div>
+        </a>
+
+        <a class="pub-year-card" role="listitem" href="kncv-publications-2021.html">
+          <div class="pub-year-top">
+            <span class="pub-year-num">2021</span>
+            <span class="pub-year-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="pub-year-bottom">
+            <span class="pub-year-title">KNCV Publications 2021</span>
+            <span class="pub-year-meta">View 2021 research &amp; papers</span>
+          </div>
+        </a>
+
+        <a class="pub-year-card" role="listitem" href="kncv-publications-2020.html">
+          <div class="pub-year-top">
+            <span class="pub-year-num">2020</span>
+            <span class="pub-year-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+          <div class="pub-year-bottom">
+            <span class="pub-year-title">KNCV Publications 2020</span>
+            <span class="pub-year-meta">View 2020 research &amp; papers</span>
+          </div>
+        </a>
       </div>
-
-      <!-- Featured Publication Banner (Warm Stone Editorial Feature Spread) -->
-      <div class="featured-pub-banner reveal">
-        <div style="min-height:220px;background:var(--fill);overflow:hidden">
-          <img src="assets/img/hub-publications.jpg" alt="Featured Publication: Everything is TB" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block">
-        </div>
-        <div style="padding:32px 36px;display:flex;flex-direction:column;justify-content:center">
-          <div><span class="tag solid">Featured Release</span></div>
-          <h3 style="margin-top:12px;font-size:22px">Everything is TB: Research &amp; Clinical Insights</h3>
-          <p class="small muted" style="margin-top:6px">Key lessons and epidemiological evidence synthesized by KNCV TB Plus authors and global partners.</p>
-          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary btn-sm js-resource-modal" href="#download-featured-summary" data-modal-title="Everything is TB: Research & Clinical Insights (PDF · 2.8 MB)" data-modal-desc="Executive synthesis of KNCV TB Plus multi-country operational research, diagnostic innovations, and person-centred care outcomes.">Download summary (PDF) →</a>
-            <a class="btn btn-secondary btn-sm js-resource-modal" href="#view-featured-paper" data-modal-title="Full Publication · Everything is TB (2026 Compendium)" data-modal-desc="Open-access full text compendium containing 14 peer-reviewed studies and country implementation evaluations.">View full paper →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal" id="publications-list">
-        <!-- Paper 1 -->
-        <div class="res-row" data-pub-cat="peer-reviewed" data-date="2026-10" data-downloads="1420" data-topic="Digital Adherence">
-          <div class="file-ico">PDF</div>
-          <div>
-            <div class="meta"><span class="tag">Peer-Reviewed</span><span class="tag">Lancet ID</span></div>
-            <h3>Cost-effectiveness of Digital Adherence Technologies in Drug-Resistant Tuberculosis: Multi-country Evidence</h3>
-            <p class="small muted">Authors: KNCV Research Consortium · October 2026 · 1.8 MB · Open Access</p>
-          </div>
-          <a class="btn btn-secondary btn-sm js-resource-modal" href="#pub-1" data-modal-title="Cost-effectiveness of Digital Adherence Technologies in DR-TB (PDF · 1.8 MB)" data-modal-desc="Published in The Lancet Infectious Diseases (October 2026) by the KNCV Research Consortium.">Download PDF →</a>
-        </div>
-
-        <!-- Paper 2 -->
-        <div class="res-row" data-pub-cat="policy-brief" data-date="2026-09" data-downloads="980" data-topic="People-Centered Care">
-          <div class="file-ico">PDF</div>
-          <div>
-            <div class="meta"><span class="tag">Policy Brief</span><span class="tag">People-Centered</span></div>
-            <h3>Operationalizing People-Centered TB Care: From Policy to Clinic Benchmarks</h3>
-            <p class="small muted">KNCV Tuberculosis Foundation · September 2026 · 950 KB</p>
-          </div>
-          <a class="btn btn-secondary btn-sm js-resource-modal" href="#pub-2" data-modal-title="Operationalizing People-Centered TB Care (PDF · 950 KB)" data-modal-desc="KNCV TB Plus Policy Brief (September 2026) outlining clinic-level benchmarks and quality indicators.">Download PDF →</a>
-        </div>
-
-        <!-- Paper 3 -->
-        <div class="res-row" data-pub-cat="guidelines" data-date="2026-08" data-downloads="1650" data-topic="DR-TB Management">
-          <div class="file-ico">PDF</div>
-          <div>
-            <div class="meta"><span class="tag">Guidelines</span><span class="tag">Ascent Toolkit</span></div>
-            <h3>Standard Operating Procedures for Differentiated Care in DR-TB Management</h3>
-            <p class="small muted">Ascent DR-TB Project · August 2026 · 2.4 MB</p>
-          </div>
-          <a class="btn btn-secondary btn-sm js-resource-modal" href="#pub-3" data-modal-title="SOPs for Differentiated Care in DR-TB Management (PDF · 2.4 MB)" data-modal-desc="Technical guidelines developed under the ASCENT DR-TB Project (August 2026).">Download PDF →</a>
-        </div>
-
-        <!-- Paper 4 -->
-        <div class="res-row" data-pub-cat="report" data-date="2026-06" data-downloads="1120" data-topic="Global DAT Report">
-          <div class="file-ico">PDF</div>
-          <div>
-            <div class="meta"><span class="tag">Report</span><span class="tag">Global DAT</span></div>
-            <h3>Global DAT Task Force Annual Report: Technology Adoption Trends 2025-2026</h3>
-            <p class="small muted">Global DAT Task Force · June 2026 · 3.6 MB</p>
-          </div>
-          <a class="btn btn-secondary btn-sm js-resource-modal" href="#pub-4" data-modal-title="Global DAT Task Force Annual Report 2025-2026 (PDF · 3.6 MB)" data-modal-desc="Annual synthesis of global digital adherence technology adoption across 28 high-burden countries.">Download PDF →</a>
-        </div>
-
-        <!-- Paper 5 -->
-        <div class="res-row" data-pub-cat="peer-reviewed" data-date="2026-05" data-downloads="890" data-topic="Diagnostics">
-          <div class="file-ico">PDF</div>
-          <div>
-            <div class="meta"><span class="tag">Peer-Reviewed</span><span class="tag">IJTLD</span></div>
-            <h3>Decentralized Diagnostics for Drug-Resistant Tuberculosis: Evaluating Specimen Referral Networks</h3>
-            <p class="small muted">Authors: KNCV Diagnostics Team · May 2026 · 2.1 MB · Open Access</p>
-          </div>
-          <a class="btn btn-secondary btn-sm js-resource-modal" href="#pub-5" data-modal-title="Decentralized Diagnostics for DR-TB (PDF · 2.1 MB)" data-modal-desc="Published in the International Journal of Tuberculosis and Lung Disease (May 2026) by the KNCV Diagnostics Team.">Download PDF →</a>
-        </div>
-      </div>
-
-      <nav class="pagination reveal" aria-label="Pagination" style="margin-top:40px"><a href="#publications-list" aria-label="Previous page">‹</a><a class="active" href="#publications-list" aria-current="page">1</a><a href="#publications-list">2</a><a href="#publications-list">3</a><a href="#publications-list">4</a><a href="#publications-list" aria-label="Next page">›</a></nav>
     </div>
   </section>
 

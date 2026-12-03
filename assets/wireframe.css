@@ -1782,22 +1782,70 @@ textarea.input {
   min-width: 240px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 46px;
-  border: 1.5px solid #767676;
-  border-bottom: 2px solid var(--kncv-black);
-  padding: 0 14px;
-  background: var(--paper);
+  border: 1px solid var(--kncv-stone);
+  padding: 0 8px 0 16px;
+  background: var(--fill);
   color: var(--ink-3);
+  cursor: text;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.searchbox:hover {
+  border-color: var(--kncv-black);
+}
+.searchbox:focus-within {
+  background: var(--paper);
+  border-color: var(--kncv-black);
+  box-shadow: 0 0 0 1px var(--kncv-black), var(--shadow);
+  color: var(--kncv-red);
+}
+.searchbox svg {
+  flex-shrink: 0;
 }
 .searchbox input {
   border: 0;
-  outline: none;
   font-family: var(--font-brand);
   font-size: 15px;
   flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
   background: transparent;
   color: var(--kncv-black);
+  text-overflow: ellipsis;
+}
+/* The wrapper shows focus, so the inner input needs no ring of its own */
+.searchbox input:focus,
+.searchbox input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.searchbox input::placeholder {
+  color: var(--ink-3);
+}
+/* Hide the browser's own clear icon so only one × appears */
+.searchbox input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.searchbox-clear {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--kncv-black);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.searchbox-clear:hover {
+  background: var(--fill);
+}
+.searchbox-clear[hidden] {
+  display: none;
 }
 .chips {
   display: flex;

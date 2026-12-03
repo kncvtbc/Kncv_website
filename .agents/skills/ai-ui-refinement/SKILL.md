@@ -1,4 +1,13 @@
----
+Transfer all webinar content from the source pages to my current website.
+
+- Copy all webinar content exactly as it appears on the source pages.
+- Include all text, descriptions, dates, titles, and images.
+- Ensure no content or images are missed.
+- Do not add, remove, rewrite, or modify any content.
+- Keep the existing website design, layout, styling, and structure exactly the same.
+- Update only the content, including the webinar text and images.
+
+**Important:** Do not make any design changes. The final website should look exactly the same as the current website, with only the webinar content and images updated from the source pages.---
 name: ai-ui-refinement
 description: >-
   Refines AI-generated websites and interfaces into polished, production-ready

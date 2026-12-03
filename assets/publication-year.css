@@ -1,0 +1,486 @@
+/* ==========================================================================
+   KNCV TB Plus — Annual Publications Archive Pages (2020–2026)
+   Scoped exclusively to kncv-publications-202X.html.
+   ========================================================================== */
+
+.py-hero {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E2DE;
+  padding: 36px 0 40px;
+}
+.py-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #52544F;
+  margin-bottom: 20px;
+}
+.py-breadcrumb a {
+  color: #52544F;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.py-breadcrumb a:hover {
+  color: var(--kncv-red, #E4032E);
+  border-bottom-color: var(--kncv-red, #E4032E);
+}
+.py-breadcrumb .py-sep {
+  opacity: 0.45;
+}
+.py-breadcrumb .py-current {
+  color: var(--kncv-black, #1C1D1B);
+  font-weight: 600;
+}
+
+.py-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kncv-red, #E4032E);
+  margin-bottom: 12px;
+}
+.py-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--kncv-red, #E4032E);
+}
+.py-hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.py-title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  margin: 0;
+  color: var(--kncv-black, #1C1D1B);
+}
+
+/* Year Switcher Pills */
+.py-year-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.py-year-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #DCDCD6;
+  background: #FFFFFF;
+  color: #3D3F3C;
+  font-family: var(--font-brand);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+.py-year-pill:hover {
+  border-color: var(--kncv-black, #1C1D1B);
+  color: var(--kncv-black, #1C1D1B);
+  background: #F6F5F1;
+}
+.py-year-pill.is-active {
+  background: var(--kncv-red, #E4032E);
+  border-color: var(--kncv-red, #E4032E);
+  color: #FFFFFF;
+}
+.py-year-pill:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 2px;
+}
+
+/* Search Bar (matches upgraded webinars pill search) */
+.py-search {
+  flex: 0 1 400px;
+  width: 100%;
+  min-width: 250px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 18px;
+  background: #FFFFFF;
+  border: 1.5px solid #DCDCD6;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(28, 29, 27, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.py-search:hover {
+  border-color: #B4B4AD;
+}
+.py-search:focus-within {
+  border-color: var(--kncv-red, #E4032E);
+  box-shadow: 0 0 0 4px rgba(228, 3, 46, 0.09);
+}
+.py-search-icon {
+  flex-shrink: 0;
+  color: #666864;
+  transition: color 0.18s ease;
+}
+.py-search:focus-within .py-search-icon {
+  color: var(--kncv-red, #E4032E);
+}
+.py-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  font-family: var(--font-brand);
+  font-size: 14.5px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.py-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.py-search-clear {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #F0F0EC;
+  color: #3D3F3C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.py-search-clear[hidden] {
+  display: none;
+}
+.py-search-clear:hover {
+  background: var(--kncv-black, #1C1D1B);
+  color: #FFFFFF;
+}
+
+/* Publication Entries — Modern Editorial Cards */
+.py-content-section {
+  background: #FAFAF8;
+  padding: 44px 0 80px;
+}
+.py-status {
+  font-size: 14px;
+  color: #52544F;
+  margin: 0 0 20px;
+}
+.py-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 1140px;
+}
+.py-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr) auto;
+  gap: 24px 28px;
+  align-items: center;
+  padding: 22px 26px;
+  background: #FFFFFF;
+  border: 1px solid #E2E2DE;
+  border-radius: 10px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+/* Video Placeholder & Inline YouTube Player Stage */
+.py-video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E2E2DE;
+  background: #1C1D1B;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #E8E8E4;
+}
+.py-video-placeholder-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.py-card:hover .py-video-placeholder-icon {
+  border-color: var(--kncv-red, #E4032E);
+  background: rgba(228, 3, 46, 0.16);
+}
+.py-video-placeholder-label {
+  font-family: var(--font-brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #C8CAC4;
+}
+.py-video-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.py-video-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(28, 29, 27, 0.34);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #FFFFFF;
+  transition: background-color 0.18s ease;
+}
+.py-video-play:hover {
+  background: rgba(28, 29, 27, 0.48);
+}
+.py-video-play:focus-visible {
+  outline: 3px solid var(--kncv-red, #E4032E);
+  outline-offset: -3px;
+}
+.py-play-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--kncv-red, #E4032E);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.py-video-play:hover .py-play-ring {
+  transform: scale(1.07);
+  background: var(--kncv-red-hover, #B80225);
+}
+.py-play-caption {
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(28, 29, 27, 0.85);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+.py-video-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.py-card::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+  transition: background-color 0.18s ease;
+}
+.py-card:hover {
+  border-color: #C8C8C2;
+  box-shadow: 0 8px 24px rgba(28, 29, 27, 0.05);
+  transform: translateY(-2px);
+}
+.py-card:hover::before {
+  background: var(--kncv-red, #E4032E);
+}
+
+.py-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.py-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 12.5px;
+  color: #52544F;
+}
+.py-index-pill {
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: #52544F;
+  background: #F4F4F0;
+  border: 1px solid #E4E4DF;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.py-source-pill {
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: #B80225;
+  background: #FDF2F4;
+  border: 1px solid rgba(228, 3, 46, 0.18);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.py-journal {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3D3F3C;
+}
+
+.py-card-title {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: clamp(17px, 1.45vw, 19.5px);
+  font-weight: 700;
+  line-height: 1.38;
+  text-transform: none;
+  color: var(--kncv-black, #1C1D1B);
+}
+.py-card-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.py-card-title a:hover {
+  color: var(--kncv-red, #E4032E);
+}
+
+.py-card-authors {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: #52544F;
+}
+.py-card-authors strong,
+.py-card-authors b {
+  color: var(--kncv-black, #1C1D1B);
+  font-weight: 700;
+}
+
+.py-card-video {
+  margin-top: 8px;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E2E2DE;
+  background: #1C1D1B;
+}
+.py-card-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.py-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.py-read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  background: var(--kncv-red, #E4032E);
+  color: #FFFFFF !important;
+  font-family: var(--font-brand);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+  border: 1.5px solid var(--kncv-red, #E4032E);
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.py-read-btn:hover {
+  background: var(--kncv-red-hover, #B80225);
+  border-color: var(--kncv-red-hover, #B80225);
+  transform: translateY(-1px);
+}
+.py-read-btn:focus-visible {
+  outline: 2px solid var(--kncv-red, #E4032E);
+  outline-offset: 2px;
+}
+
+.py-empty {
+  text-align: center;
+  padding: 48px 24px;
+  border: 1px solid #E2E2DE;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+@media (max-width: 960px) {
+  .py-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+  .py-video-box {
+    max-width: 480px;
+  }
+  .py-card-actions {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 640px) {
+  .py-hero {
+    padding: 28px 0 32px;
+  }
+  .py-content-section {
+    padding: 28px 0 56px;
+  }
+  .py-read-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1074,7 +1074,7 @@ Inline styles are distributed across all 11 HTML pages (e.g., 69 in `community.h
 - **Brand Guide Citation**: PDF Sheet 1, 5 (Printed Folio Cover, p. 03; `#E6004F`, `#0024C1`, `#199EFF`, `#7B1FA2`).
 - **Deviations Observed**:
   - Accent borders use uncalibrated variables.
-- **Remediation**: Align borders with official initiative tokens.
+- **Remediation**: Align border![alt text](image.png)s with official initiative tokens.
 
 ### 3. Typography Compliance
 - **Brand Guide Citation**: Page 8 ("USE SYNTAX BOLD FOR YOUR HEADING IN CAPS").
