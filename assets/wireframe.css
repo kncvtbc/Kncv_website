@@ -619,24 +619,19 @@ section {
   margin-top: 16px;
 }
 
-/* ---------- Page Hero (Inner Pages: Clean White & Warm Editorial Stone) ---------- */
-.page-hero {
-  background: var(--paper);
-  border: none !important;
-  padding: 68px 0 56px;
-}
+/* ---------- Page Hero (Inner Pages: Soft Editorial Stone Highlight) ---------- */
+.page-hero,
 body[data-page="about"] .page-hero,
-body[data-page="course-detail"] .page-hero,
 body[data-page="toolkits"] .page-hero,
-body[data-page="contact"] .page-hero {
-  background: var(--kncv-sand);
-}
+body[data-page="contact"] .page-hero,
 body[data-page="courses"] .page-hero,
 body[data-page="resources"] .page-hero,
 body[data-page="webinars"] .page-hero,
 body[data-page="publications"] .page-hero,
 body[data-page="community"] .page-hero {
-  background: var(--paper);
+  background: linear-gradient(135deg, #F1EFEA 0%, #F7F5F0 62%, #F9ECEE 100%);
+  border: none !important;
+  padding: 68px 0 56px;
 }
 
 .breadcrumb {
@@ -3727,7 +3722,8 @@ main img:not(.kncv-logo-img):not(.kncv-logo-img-footer) {
   border-radius: var(--radius-lg) !important;
 }
 .hero {
-  background: linear-gradient(135deg, #F6F5F1 0%, #FFFFFF 58%, #FDF2F4 100%);
+  background: linear-gradient(135deg, #F1EFEA 0%, #F7F5F0 58%, #F9ECEE 100%);
+  border: none !important;
 }
 .hero-pillars {
   display: grid;
