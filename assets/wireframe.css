@@ -233,7 +233,7 @@ body:not(.hide-notes) .annot[data-note]::before {
   align-items: center;
   justify-content: space-between;
   min-height: 82px;
-  gap: 32px;
+  gap: 20px;
 }
 .logo {
   display: inline-flex;
@@ -279,14 +279,14 @@ body:not(.hide-notes) .annot[data-note]::before {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   margin-left: auto;
 }
 .main-nav > a,
 .nav-item-dropdown > a {
-  padding: 10px 15px;
+  padding: 10px 11px;
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 14px;
   color: var(--kncv-black);
   white-space: nowrap;
   border-bottom: 2px solid transparent;
@@ -628,7 +628,9 @@ body[data-page="courses"] .page-hero,
 body[data-page="resources"] .page-hero,
 body[data-page="webinars"] .page-hero,
 body[data-page="publications"] .page-hero,
-body[data-page="community"] .page-hero {
+body[data-page="community"] .page-hero,
+body[data-page="alumni"] .page-hero,
+body[data-page="virtual-marketplace"] .page-hero {
   background: linear-gradient(135deg, #F1EFEA 0%, #F7F5F0 62%, #F9ECEE 100%);
   border: none !important;
   padding: 68px 0 56px;
@@ -3399,12 +3401,12 @@ body[data-page="course-detail"] .page-hero.course-hero,
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 190px;
+  min-width: 215px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-top: 3px solid var(--kncv-red);
   box-shadow: var(--shadow);
-  padding: 6px 0;
+  padding: 10px 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(4px);
@@ -3413,7 +3415,7 @@ body[data-page="course-detail"] .page-hero.course-hero,
 }
 .nav-dropdown-menu a {
   display: block;
-  padding: 10px 16px;
+  padding: 12px 20px;
   font-size: 14px;
   font-weight: 700;
   color: var(--kncv-black);

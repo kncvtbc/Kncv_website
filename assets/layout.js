@@ -8,11 +8,13 @@
 
   const nav = [
     ['home', 'index.html', 'Home'],
-    ['about', 'about.html', 'About'],
-    ['courses', 'courses.html', 'Courses'],
+    ['about', 'about.html', 'About Us'],
+    ['courses', 'courses.html', 'Course'],
+    ['toolkits', 'toolkits.html', 'Toolkits'],
     ['resources', 'resources.html', 'Resources'],
-    ['community', 'community.html', 'Community of Practice'],
-    ['contact', 'contact.html', 'Contact'],
+    ['community', 'community.html', 'Community of practice'],
+    ['alumni', 'alumni.html', 'Alumni'],
+    ['contact', 'contact.html', 'Contact Us'],
   ];
   const navActive = page === 'course-detail' ? 'courses' : page;
 
@@ -29,16 +31,16 @@
       <nav class="main-nav" id="main-nav" aria-label="Primary">
         ${nav.map(n => {
           if (n[0] === 'resources') {
-            const isAct = ['resources', 'webinars', 'publications', 'toolkits'].includes(page);
+            const isAct = ['resources', 'webinars', 'publications', 'virtual-marketplace'].includes(page);
             return `
             <div class="nav-item-dropdown">
               <a id="nav-resources" class="${isAct ? 'active' : ''}" href="resources.html" aria-haspopup="true" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px" ${isAct ? 'aria-current="page"' : ''}>
-                Resources <span style="font-size:10px;opacity:.8" aria-hidden="true">▾</span>
+                Resources <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
               </a>
               <div class="nav-dropdown-menu" id="resources-submenu" aria-label="Resources submenu">
-                <a href="toolkits.html" class="${page === 'toolkits' ? 'active' : ''}">Toolkits</a>
                 <a href="webinars.html" class="${page === 'webinars' ? 'active' : ''}">Webinars</a>
                 <a href="publications.html" class="${page === 'publications' ? 'active' : ''}">Publications</a>
+                <a href="virtual-marketplace.html" class="${page === 'virtual-marketplace' ? 'active' : ''}">Virtual marketplace</a>
               </div>
             </div>`;
           }
