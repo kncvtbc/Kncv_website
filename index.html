@@ -5,30 +5,141 @@
 <title>Home · KNCV TB Plus Knowledge Exchange</title>
 <meta name="description" content="KNCV TB Plus Knowledge Exchange: online courses, clinical toolkits, webinars and publications for tuberculosis and global health professionals. Together we can end TB.">
 <link rel="stylesheet" href="assets/wireframe.css">
+<style>
+.home-toolkits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-toolkit-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--kncv-black);
+  box-shadow: 0 1px 3px rgba(28, 29, 27, 0.03);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+.home-toolkit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--kncv-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-toolkit-card:hover {
+  border-color: rgba(228, 3, 46, 0.35);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px -6px rgba(28, 29, 27, 0.1), 0 4px 10px rgba(28, 29, 27, 0.04);
+}
+.home-toolkit-card:hover::before {
+  transform: scaleX(1);
+}
+.home-toolkit-card h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  color: var(--kncv-black);
+}
+.home-toolkit-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.home-course-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-2);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+#home-courses-grid .card-body h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+#home-courses-grid .card-body p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+#home-courses-grid .card-foot {
+  font-size: 14.5px;
+}
+.home-partners-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px 0 28px;
+}
+.home-partner-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--font-brand);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--kncv-black);
+}
+.home-funders-note {
+  margin-top: 24px;
+  padding: 18px 22px;
+  background: #F6F5F1;
+  border-left: 3px solid var(--kncv-red);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.hero .lead {
+  font-size: 20px;
+  line-height: 1.65;
+}
+@media (max-width: 1024px) {
+  .home-toolkits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .home-toolkits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 <body data-page="home" class="hide-notes">
 <main id="main-content" tabindex="-1">
-  <!-- 1. HERO -->
+  <!-- 1. TOP OF THE PAGE -->
   <section class="hero annot" data-note="01 · Hero: KNCV TB Plus Knowledge Exchange introduction">
     <div class="container split">
       <div>
-        <span class="eyebrow">KNCV TB Plus · Knowledge Exchange</span>
-        <h1>Practical TB training and clinical resources for health teams</h1>
-        <p class="lead">Open-access laboratory protocols, clinical courses, and implementation toolkits developed with National TB Programmes and WHO guidance.</p>
+        <h1>Learn and<br>share with us!</h1>
+        <p class="lead">At KNCV, we believe knowledge only makes a difference when it is shared. Here, we share what we have learned with everyone working to end the disease.</p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" id="hero-cta-explore" href="courses.html">Explore courses →</a>
-          <a class="btn btn-secondary" id="hero-cta-about" href="about.html">About KNCV TB Plus →</a>
-        </div>
-
-        <div class="hero-pillars">
-          <div class="hero-pillar-item"><b>Founded 1903</b><span>Over a century of global TB expertise</span></div>
-          <div class="hero-pillar-item"><b>Open access</b><span>Free clinical &amp; laboratory learning</span></div>
-          <div class="hero-pillar-item"><b>WHO-aligned</b><span>Field-tested SOPs &amp; toolkits</span></div>
+          <a class="btn btn-primary" id="hero-cta-explore" href="courses.html">Explore our courses →</a>
         </div>
       </div>
 
-      <!-- HERO VISUAL SHOWCASE (Straight 0px Corners, Unboxed Authentic Photography) -->
       <div class="hero-showcase reveal">
         <div class="hero-image-card">
           <img src="assets/img/hero-knowledge-exchange.jpg" alt="Healthcare professionals reviewing digital chest X-ray and TB diagnostics in a clinical setting">
@@ -37,14 +148,14 @@
     </div>
   </section>
 
-  <!-- 2. FEATURED COURSES -->
-  <section class="section-white annot" data-note="02 · Featured & popular courses">
+  <!-- 2. COURSES -->
+  <section class="section-white annot" data-note="02 · Courses">
     <div class="container">
       <div class="section-head reveal">
         <div>
           <span class="eyebrow">Course Catalogue</span>
-          <h2>Featured courses</h2>
-          <p>Evidence-based training for prevention, rapid molecular diagnosis, and patient-centred TB treatment.</p>
+          <h2>Courses</h2>
+          <p>Developed and taught by KNCV experts, in close collaboration with national programmes, and built on real cases from our projects.</p>
         </div>
         <a class="link-arrow" id="featured-all-courses" href="courses.html">View all courses →</a>
       </div>
@@ -54,156 +165,216 @@
             <img src="assets/img/course-sos-stool-testing.jpg" alt="Laboratory specialist performing Simple One-Step (SOS) stool testing for molecular pediatric TB diagnosis">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag solid">Beginner</span><span class="tag">Diagnostics</span></div>
-            <h3>Simple One-Step (SOS) Stool Testing for Tuberculosis</h3>
-            <p>Master the KNCV Simple One-Step (SOS) stool processing method to enable rapid molecular GeneXpert diagnosis without invasive sputum collection.</p>
+            <div class="meta"><span class="tag">Course 1</span></div>
+            <h3>Simple one-step (SOS) stool testing</h3>
+            <p>Young children can’t easily produce sputum, so KNCV developed a simple stool test. Run it on the GeneXpert machines you already have.</p>
+            <div class="home-course-meta">
+              <span><strong>Designed for:</strong> Laboratory staff and paediatric clinicians</span>
+              <span><strong>Course lead:</strong> Petra de Haas</span>
+            </div>
           </div>
-          <div class="card-foot"><span>8 weeks · Self-paced</span><span class="link-arrow">View →</span></div>
+          <div class="card-foot"><span>View the SOS course</span><span class="link-arrow">→</span></div>
         </a>
+
         <a class="card reveal" href="source-and-contact-investigation-for-tuberculosis.html" id="course-card-2">
           <div class="card-thumb">
             <img src="assets/img/course-contact-investigation.jpg" alt="Community health worker and clinician reviewing tuberculosis contact investigation and screening data at a Community Health Center">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag solid">Intermediate</span><span class="tag">Contact Tracing</span></div>
-            <h3>Source and Contact Investigation for Tuberculosis</h3>
-            <p>Systematically identify, screen, and evaluate household contacts, trace transmission chains, and initiate preventive treatment.</p>
+            <div class="meta"><span class="tag">Course 2</span></div>
+            <h3>Source and contact investigation</h3>
+            <p>Between 2018 and 2021, only 3% of household contacts aged 5 and over received preventive treatment. Plan and run contact investigation that closes this gap, in 8 weeks.</p>
+            <div class="home-course-meta">
+              <span><strong>Designed for:</strong> Programme managers and community health workers</span>
+              <span><strong>Course lead:</strong> To be confirmed</span>
+            </div>
           </div>
-          <div class="card-foot"><span>8 weeks · Instructor-led</span><span class="link-arrow">View →</span></div>
+          <div class="card-foot"><span>View the contact investigation course</span><span class="link-arrow">→</span></div>
         </a>
+
         <a class="card reveal" href="implementation-research-for-tuberculosis.html" id="course-card-3">
           <div class="card-thumb">
             <img src="assets/img/course-4-data.jpg" alt="Public health researchers analysing tuberculosis implementation research and programme data">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag solid">Intermediate</span><span class="tag">Implementation Research</span></div>
-            <h3>Implementation Research (IR) for Tuberculosis</h3>
-            <p>Design, conduct, and apply operational and implementation research to overcome real-world barriers in TB prevention, diagnosis, and care.</p>
+            <div class="meta"><span class="tag">Course 3</span></div>
+            <h3>Implementation research</h3>
+            <p>Proven tools often fall short in routine health systems. Use implementation research to find out why, and what works.</p>
+            <div class="home-course-meta">
+              <span><strong>Designed for:</strong> Researchers, programme staff and students</span>
+              <span><strong>Course lead:</strong> Degu</span>
+            </div>
           </div>
-          <div class="card-foot"><span>6 weeks · Self-paced</span><span class="link-arrow">View →</span></div>
+          <div class="card-foot"><span>View the implementation research course</span><span class="link-arrow">→</span></div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 3. ABOUT INTRO (Warm Editorial Stone Section) -->
-  <section class="section-sand annot" data-note="03 · About KNCV introduction">
-    <div class="container split">
-      <div class="reveal framed-photo">
-        <img src="assets/img/hub-stigma-toolkit.jpg" alt="Compassionate healthcare counsellor speaking with a patient and family in a clinic">
-      </div>
-      <div class="reveal">
-        <span class="eyebrow">About KNCV TB Plus</span>
-        <h2>Over a century of dedication to ending tuberculosis</h2>
-        <p class="lead" style="margin-top:16px">KNCV TB Plus (KNCV) is a global non-profit organisation. Since its establishment in 1903, KNCV’s mission has been to save lives and end human suffering through the promotion of health and the global elimination of tuberculosis (TB) and other related diseases.</p>
-        <div class="grid g2" style="margin-top:28px;gap:16px">
-          <div class="feature" style="padding:20px">
-            <h3>People-first approach</h3>
-            <p>Innovative, effective, and sustainable strategies that demonstrate positive impact on people’s health.</p>
-          </div>
-          <div class="feature" style="padding:20px">
-            <h3>System readiness</h3>
-            <p>Scaling up effective interventions for TB prevention, diagnosis, and treatment worldwide.</p>
-          </div>
-        </div>
-        <a class="link-arrow" id="about-intro-link" href="about.html" style="margin-top:28px">Learn more about KNCV TB Plus →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. LEARNING OPPORTUNITIES & KEY BENEFITS -->
-  <section class="section-white annot" id="learning-benefits" data-note="04 · Learning opportunities & key benefits">
+  <!-- 3. TOOLKITS -->
+  <section class="section-sand annot" data-note="03 · Toolkits">
     <div class="container">
-      <div class="center reveal" style="margin-bottom:48px">
-        <span class="eyebrow">Why learn with us</span>
-        <h2>Learning opportunities &amp; key benefits</h2>
-        <p class="lead">Competent, well-supported health workforces are essential to implementing the End TB Strategy and achieving quality patient outcomes across national health systems.</p>
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Implementation Tools</span>
+          <h2>Toolkits</h2>
+          <p>Practical tools developed with national programmes and communities, ready to adapt to your own context.</p>
+        </div>
+        <a class="link-arrow" href="toolkits.html">Explore all toolkits →</a>
       </div>
-      <div class="grid g3 features-grid">
-        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div><h3>Self-paced e-learning</h3><p>Learn anytime with structured online modules tailored for busy clinicians and programme staff.</p></div>
-        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Expert-led cohorts</h3><p>Facilitated courses with live clinical sessions, case reviews, and international peers.</p></div>
-        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><h3>Recognised certificates</h3><p>Earn verified KNCV TB Plus certificates upon completing course assessments.</p></div>
-        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h3>Practical field tools</h3><p>Standard operating procedures, triage algorithms, job aids, and real-world case studies.</p></div>
-        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Free &amp; accessible</h3><p>Open-access, straightforward materials designed for high-burden and low-bandwidth settings.</p></div>
-        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Global community</h3><p>Connect directly with National TB Programmes, researchers, and healthcare workers across countries.</p></div>
+      <div class="home-toolkits-grid reveal">
+        <a class="home-toolkit-card" href="toolkits.html">
+          <div>
+            <h3>People-centred framework</h3>
+            <p>Plan health services around what patients need.</p>
+          </div>
+          <span class="link-arrow">View toolkit →</span>
+        </a>
+        <a class="home-toolkit-card" href="toolkits.html">
+          <div>
+            <h3>Digital adherence technologies</h3>
+            <p>Choose digital tools that help people finish their treatment.</p>
+          </div>
+          <span class="link-arrow">View toolkit →</span>
+        </a>
+        <a class="home-toolkit-card" href="toolkits.html">
+          <div>
+            <h3>SOS stool testing</h3>
+            <p>Bench guides and job aids for laboratories starting stool testing.</p>
+          </div>
+          <span class="link-arrow">View toolkit →</span>
+        </a>
+        <a class="home-toolkit-card" href="toolkits.html">
+          <div>
+            <h3>Stigma reduction</h3>
+            <p>Understand and reduce the stigma that keeps people away from care.</p>
+          </div>
+          <span class="link-arrow">View toolkit →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. FEATURED RESOURCES -->
-  <section class="section-white annot" data-note="05 · Featured resources & publications">
+  <!-- 4. RESOURCES -->
+  <section class="section-white annot" data-note="04 · Resources">
     <div class="container">
       <div class="section-head reveal">
         <div>
           <span class="eyebrow">Knowledge &amp; Resources</span>
-          <h2>Featured resources &amp; publications</h2>
-          <p>Latest operational guides, clinical articles, research studies, and technical webinars from KNCV TB Plus.</p>
+          <h2>Resources</h2>
+          <p>Webinars, peer-reviewed publications, and conference materials from KNCV and our partners.</p>
         </div>
-        <a class="btn btn-secondary" id="featured-all-resources" href="resources.html">Browse resources →</a>
+        <a class="btn btn-secondary" id="featured-all-resources" href="resources.html">View all resources →</a>
       </div>
-      <div class="resource-cards-grid">
-        <a class="card resource-card reveal" href="publications.html" id="res-card-2">
-          <div class="resource-card-thumb">
-            <img src="assets/img/res-article.jpg" alt="Clinical specialist reviewing TB diagnostic data on tablet" style="object-position:center 20%">
-          </div>
-          <div class="card-body">
-            <div class="meta"><span class="tag">Article</span><span class="muted small">5 min read</span></div>
-            <h3>Right Diagnosis, Right Treatment: Patient Triage Approach</h3>
-            <p>Coupling rapid molecular tests with shorter DR-TB treatment regimens.</p>
-          </div>
-          <div class="card-foot"><span>Clinical Brief</span><span class="link-arrow">Read article →</span></div>
-        </a>
-        <a class="card resource-card reveal" href="webinars.html" id="res-card-3">
-          <div class="resource-card-thumb">
+      <div class="grid g3">
+        <a class="card reveal" href="webinars.html" id="res-card-webinars">
+          <div class="card-thumb">
             <img src="assets/img/hub-webinars.jpg" alt="International panel presenting tuberculosis epidemiological data" style="object-position:center 25%">
-            <span class="card-badge-duration">VIDEO · 12 MIN</span>
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Video</span><span class="muted small">12 min</span></div>
-            <h3>Digital Health Along the Patient Pathway</h3>
-            <p>Empowering decision-making for patients, clinicians, and National TB Programmes.</p>
+            <div class="meta"><span class="tag">Webinars</span></div>
+            <h3>Webinars</h3>
+            <p>Knowledge and experience exchange with national programmes, partners and civil society.</p>
           </div>
-          <div class="card-foot"><span>Webinar</span><span class="link-arrow">Watch video →</span></div>
+          <div class="card-foot"><span>Access our webinars</span><span class="link-arrow">→</span></div>
         </a>
-        <a class="card resource-card reveal" href="publications.html" id="res-card-4">
-          <div class="resource-card-thumb">
-            <img src="assets/img/res-guide.jpg" alt="Two clinicians consulting on operational TB guide in clinic" style="object-position:center 15%">
+
+        <a class="card reveal" href="publications.html" id="res-card-publications">
+          <div class="card-thumb">
+            <img src="assets/img/hub-publications.jpg" alt="Researchers reviewing peer-reviewed tuberculosis publications" style="object-position:center 20%">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Guide</span><span class="muted small">PDF</span></div>
-            <h3>Find and Treat All Missing Persons with TB (FTMP)</h3>
-            <p>Practical district-level operational guide for high TB-burden countries.</p>
+            <div class="meta"><span class="tag">Publications</span></div>
+            <h3>Publications</h3>
+            <p>KNCV publishes an average of 50 peer-reviewed papers a year.</p>
           </div>
-          <div class="card-foot"><span>Operational Guide</span><span class="link-arrow">View guide →</span></div>
+          <div class="card-foot"><span>Find our publications</span><span class="link-arrow">→</span></div>
         </a>
-        <a class="card resource-card reveal" href="publications.html" id="res-card-5">
-          <div class="resource-card-thumb">
-            <img src="assets/img/hub-stool-testing.jpg" alt="Laboratory scientist performing molecular TB diagnostic research" style="object-position:center 20%">
+
+        <a class="card reveal" href="virtual-marketplace.html" id="res-card-marketplace">
+          <div class="card-thumb">
+            <img src="assets/img/hub-ascent-toolkit.jpg" alt="KNCV experts and partners sharing conference posters and presentations" style="object-position:center 25%">
           </div>
           <div class="card-body">
-            <div class="meta"><span class="tag">Research</span><span class="muted small">Journal</span></div>
-            <h3>Time to Treatment Initiation of DR-TB Patients</h3>
-            <p>Multi-state operational study on accelerating access to drug-resistant TB care.</p>
+            <div class="meta"><span class="tag">Virtual marketplace</span></div>
+            <h3>Virtual marketplace</h3>
+            <p>Posters and presentations by KNCV experts and partners from international conferences.</p>
           </div>
-          <div class="card-foot"><span>Journal Study</span><span class="link-arrow">Read study →</span></div>
+          <div class="card-foot"><span>Browse conference materials</span><span class="link-arrow">→</span></div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 6. PRIMARY CTA (Modern Editorial Gradient Call-to-Action) -->
-  <section class="section-white cta-section annot" data-note="06 · Primary CTA: Explore Courses">
+  <!-- 5. WHO WE ARE -->
+  <section class="section-sand annot" data-note="05 · Who we are">
+    <div class="container split">
+      <div class="reveal framed-photo">
+        <img src="assets/img/hub-stigma-toolkit.jpg" alt="KNCV team collaborating with healthcare staff">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Who we are</span>
+        <h2>About the KNCV Knowledge Exchange</h2>
+        <p class="lead" style="margin-top:16px">KNCV started the Knowledge Exchange in 2025, building on its Knowledge Institute work from 2022 to 2024. We created it to close the gap between global guidance and what happens in countries, by turning KNCV’s practical experience into ready-to-use learning.</p>
+        <div class="hero-actions" style="margin-top:24px">
+          <a class="btn btn-primary" id="about-intro-link" href="about.html">About the Knowledge Exchange →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHAT MAKES US DIFFERENT -->
+  <section class="section-white annot" id="learning-benefits" data-note="06 · What makes us different">
     <div class="container">
-      <div class="cta-band reveal">
-        <div class="cta-band-content">
-          <span class="cta-label">KNCV Knowledge Exchange</span>
-          <h2 class="cta-heading">Together, we can end TB.</h2>
-          <p class="cta-text">Explore accredited TB training and develop the knowledge to make a difference.</p>
+      <div class="center reveal" style="margin-bottom:44px">
+        <span class="eyebrow">Our Approach</span>
+        <h2>What makes us different</h2>
+        <p class="lead">Our courses teach what works in practice, not theory.</p>
+      </div>
+      <div class="grid g3 features-grid">
+        <div class="feature">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Taught by people who did the work</h3>
+          <p>Our course leads have used these tools themselves, in national programmes in over 40 countries.</p>
         </div>
-        <div class="cta-band-actions">
-          <a class="btn btn-primary" id="cta-explore-courses" href="courses.html">Explore courses →</a>
-          <a class="btn btn-secondary btn-lms" id="cta-create-account" href="#lms">Create account →</a>
+        <div class="feature">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <h3>Built on real programmes</h3>
+          <p>Every course uses real cases from KNCV projects, so you learn what works in routine health services.</p>
         </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>Made with countries, for countries</h3>
+          <p>We develop our courses with partners across the South and the North, so what works in one country can help another.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OUR PARTNERS -->
+  <section class="section-sand annot" data-note="07 · Our partners, where we work &amp; funders">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">Global Collaboration</span>
+        <h2>Our partners</h2>
+        <p class="lead" style="margin-top:14px">At KNCV, we believe that only by working together can we create a healthier world. We work closely with WHO, the Global Fund and the Stop TB Partnership.</p>
+
+        <div class="home-partners-row" aria-label="Key global partners">
+          <span class="home-partner-badge">World Health Organization (WHO)</span>
+          <span class="home-partner-badge">The Global Fund</span>
+          <span class="home-partner-badge">Stop TB Partnership</span>
+        </div>
+
+        <div class="home-funders-note">
+          <strong>Funders:</strong> With thanks to funders of the Knowledge Exchange for their support.
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="framed-photo">
+          <img src="assets/img/kncv-map.jpg" alt="Map of the countries where KNCV works and its academic partners">
+        </div>
+        <p class="small muted" style="margin-top:10px">Where we work: Countries where KNCV works and its academic partners.</p>
       </div>
     </div>
   </section>

@@ -8,13 +8,13 @@
 
   const nav = [
     ['home', 'index.html', 'Home'],
-    ['about', 'about.html', 'About Us'],
-    ['courses', 'courses.html', 'Course'],
+    ['about', 'about.html', 'About us'],
+    ['courses', 'courses.html', 'Courses'],
     ['toolkits', 'toolkits.html', 'Toolkits'],
     ['resources', 'resources.html', 'Resources'],
     ['community', 'community.html', 'Community of practice'],
     ['alumni', 'alumni.html', 'Alumni'],
-    ['contact', 'contact.html', 'Contact Us'],
+    ['contact', 'contact.html', 'Contact us'],
   ];
   const navActive = page === 'course-detail' ? 'courses' : page;
 
@@ -47,6 +47,7 @@
           const isCurrent = n[0] === navActive;
           return `<a id="nav-${n[0]}" class="${isCurrent ? 'active' : ''}" href="${n[1]}" ${isCurrent ? 'aria-current="page"' : ''}>${n[2]}</a>`;
         }).join('')}
+        <a href="#lms" class="nav-login-btn" id="nav-login">Log in</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">☰</button>
@@ -64,8 +65,8 @@
           </a>
           <p class="footer-tagline">Together we can end TB.</p>
         </div>
-        <div><h3>Learn</h3><ul><li><a href="courses.html">All courses</a></li><li><a href="community.html">Community of Practice</a></li><li><a href="#lms">Learner dashboard ↗</a></li></ul></div>
-        <div><h3>Resources</h3><ul><li><a href="resources.html">Resource Hubs</a></li><li><a href="toolkits.html">Toolkits</a></li><li><a href="webinars.html">Webinars</a></li><li><a href="publications.html">Publications</a></li></ul></div>
+        <div><h3>Learn</h3><ul><li><a href="courses.html">Courses</a></li><li><a href="toolkits.html">Toolkits</a></li><li><a href="community.html">Community of practice</a></li><li><a href="alumni.html">Alumni</a></li></ul></div>
+        <div><h3>Resources</h3><ul><li><a href="webinars.html">Webinars</a></li><li><a href="publications.html">Publications</a></li><li><a href="virtual-marketplace.html">Virtual marketplace</a></li><li><a href="contact.html#privacy">Privacy statement</a></li><li><a href="contact.html#accessibility">Accessibility statement</a></li></ul></div>
         <div class="footer-contact-col">
           <h3>Contact</h3>
           <p class="small footer-desc">Maanweg 174, 2516 AB The Hague, The Netherlands</p>
@@ -88,7 +89,6 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 KNCV TB Plus · Knowledge Exchange</span>
-        <span><a href="contact.html#privacy">Privacy notice</a></span>
       </div>
     </div>
   </footer>

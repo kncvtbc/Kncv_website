@@ -284,9 +284,9 @@ body:not(.hide-notes) .annot[data-note]::before {
 }
 .main-nav > a,
 .nav-item-dropdown > a {
-  padding: 10px 11px;
+  padding: 10px 9px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--kncv-black);
   white-space: nowrap;
   border-bottom: 2px solid transparent;
@@ -300,6 +300,22 @@ body:not(.hide-notes) .annot[data-note]::before {
 .nav-item-dropdown > a.active {
   color: var(--kncv-red);
   border-bottom-color: var(--kncv-red);
+}
+.main-nav > a.nav-login-btn {
+  margin-left: 8px;
+  padding: 8px 16px;
+  background: var(--kncv-red);
+  color: var(--kncv-white);
+  border: 1.5px solid var(--kncv-red);
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.main-nav > a.nav-login-btn:hover {
+  background: var(--kncv-red-hover);
+  border-color: var(--kncv-red-hover);
+  color: var(--kncv-white);
 }
 
 .header-actions {
