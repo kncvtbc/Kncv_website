@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCF Dashboard · PCF · Toolkits · KNCV Knowledge Exchange</title>
+<meta name="description" content="The PCF DHIS2 Dashboard is a powerful data analytics tool that has been developed as a DHIS2 metadata package.">
+<link rel="stylesheet" href="assets/wireframe.css">
+<link rel="stylesheet" href="assets/pcf-editorial.css">
+</head>
+<body data-page="pcf-dashboard" class="hide-notes">
+<main id="main-content" tabindex="-1">
+
+  <!-- 1. SPLIT EDITORIAL HERO WITH FRAMED DASHBOARD PREVIEW -->
+  <section class="pcf-dash-hero">
+    <div class="container">
+      <div class="pcf-dash-hero-grid">
+        <div class="pcf-dash-hero-main">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="home.html">Home</a> / <a href="toolkits.html">Toolkits</a> / <a href="pcf.html">PCF</a> / PCF Dashboard</nav>
+          <span class="pcf-dash-kicker">PCF Toolkit 01 – DHIS2 Analytics</span>
+          <h1 class="pcf-dash-title">PCF Dashboard</h1>
+          <p class="pcf-dash-hero-lead">The PCF DHIS2 Dashboard is a powerful data analytics tool that has been developed as a DHIS2 metadata package. It is designed to facilitate data accessibility and analysis and to support country ownership and management of data (at national and sub-national levels) with role-based access control.</p>
+          <div class="pcf-dash-hero-cta-row">
+            <a class="pcf-dash-btn pcf-dash-btn-primary" href="https://dhis2.pcf4tb.org/" target="_blank" rel="noopener noreferrer">
+              <span>See a Demo</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m13 6 6 6-6 6"/>
+              </svg>
+            </a>
+            <a class="pcf-dash-btn pcf-dash-btn-secondary" href="#access">
+              <span>Download Manuals</span>
+              <svg class="pcf-dl-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pcf-dl-arrow"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/></g><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="pcf-dash-hero-visual">
+          <img src="assets/img/pcf-toolkits/pcf-dashboard-hero.jpg" alt="Public health data analysts reviewing PCF DHIS2 Dashboard analytics">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CONNECTED EDITORIAL UNDERLINE SECTION NAVIGATION -->
+  <nav class="pcf-sticky-nav pcf-dash-subnav" aria-label="PCF Dashboard sections">
+    <div class="container">
+      <div class="pcf-sticky-nav-inner">
+        <a href="#introduction" class="is-active">Introduction</a>
+        <a href="#used">Dashboard Utilisation</a>
+        <a href="#access">Dashboard Access</a>
+        <a href="#stored">Dashboard Data Storage</a>
+        <a href="#managed">Dashboard Administration</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3. INTRODUCTION: EDITORIAL LEAD SPREAD + CORE ARCHITECTURE EXPLORER -->
+  <section class="pcf-dash-section is-white" id="introduction">
+    <div class="container">
+      <div class="pcf-dash-lead-spread">
+        <div>
+          <span class="pcf-ed-kicker">Introduction</span>
+          <h2>What is the PCF DHIS2 Dashboard?</h2>
+        </div>
+        <div>
+          <p>The PCF DHIS2 Dashboard is a powerful data analytics tool that has been developed as a DHIS2 metadata package. It is designed to facilitate data accessibility and analysis and to support country ownership and management of data (at national and sub-national levels) with role-based access control. The Dashboard serves readily accessible people-centred data in an easy-to-view format, which is available for participatory decision-making and the wider use of consolidated data along the continuum of care for National Strategic Plan development.</p>
+        </div>
+      </div>
+
+      <div>
+        <span class="pcf-ed-kicker">Core Architecture</span>
+        <h2 style="font-size:clamp(22px, 2.4vw, 28px);text-transform:none;margin:0 0 28px;color:var(--kncv-black)">There are two core components of the PCF Dashboard:</h2>
+        <div class="pcf-dash-arch-grid">
+          <div class="pcf-dash-arch-list" role="tablist" aria-label="PCF Dashboard core components">
+            <button type="button" class="pcf-dash-arch-btn is-active" role="tab" aria-selected="true" data-arch-target="arch-entry">
+              <span class="pcf-dash-arch-num">Component 01</span>
+              <span class="pcf-dash-arch-title">Data entry form</span>
+              <span class="pcf-dash-arch-desc">The data entry form is where countries can enter and edit data to be used for the PCF process. The data entry form is split into several sections, each of which aligns with the primary sections of the PCF framework</span>
+            </button>
+            <button type="button" class="pcf-dash-arch-btn" role="tab" aria-selected="false" data-arch-target="arch-dash">
+              <span class="pcf-dash-arch-num">Component 02</span>
+              <span class="pcf-dash-arch-title">Dashboard</span>
+              <span class="pcf-dash-arch-desc">The dashboard is the central location for all of the visuals that are created from data entered into the data entry form. The visuals are automatically generated and updated as new data is entered, making it easy for users to track progress and identify patterns. For users with the appropriate permissions and experience, the visuals can also be customized to meet the specific needs of the country.</span>
+            </button>
+          </div>
+          <div class="pcf-visual-frame">
+            <img id="arch-preview-img" src="assets/img/pcf-dashboard/pcf-1.png" alt="PCF DHIS2 Dashboard data entry form">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DASHBOARD UTILISATION: EDITORIAL TIMELINE -->
+  <section class="pcf-dash-section is-stone" id="used">
+    <div class="container">
+      <div class="pcf-dash-timeline-layout">
+        <div class="pcf-dash-timeline-intro">
+          <span class="pcf-ed-kicker">Dashboard Utilisation</span>
+          <h2>When should the Dashboard be used?</h2>
+          <p>The PCF DHIS2 Dashboard is helpful throughout the PCF process, however, these are the three steps that the dashboard can support:</p>
+        </div>
+        <div class="pcf-dash-timeline">
+          <div class="pcf-dash-step">
+            <span class="pcf-process-num">STEP 01</span>
+            <h3>Data Consolidation</h3>
+            <p>This is the primary reason countries use the PCF dashboard. This is because the dashboard helps collate important data points and auto-populating visuals to be used in subsequent steps.</p>
+          </div>
+          <div class="pcf-dash-step">
+            <span class="pcf-process-num">STEP 02</span>
+            <h3>Stakeholder Consultative Workshops</h3>
+            <p>During consultative workshops, countries can use the PCF DHIS2 Dashboard visuals to share with stakeholders who are part of the workshops.</p>
+          </div>
+          <div class="pcf-dash-step">
+            <span class="pcf-process-num">STEP 03</span>
+            <h3>Prioritization and Optimization</h3>
+            <p>While much of this step will likely be driven by discussions and modelling exercises, the data in the PCF DHIS2 Dashboard will be helpful to have as a reference throughout the process.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DASHBOARD ACCESS: ARCHITECTURAL MANUAL LIBRARY -->
+  <section class="pcf-dash-section is-white" id="access">
+    <div class="container">
+      <div class="pcf-dash-access-head">
+        <span class="pcf-ed-kicker">Dashboard Access</span>
+        <h2>How can you access and use the Dashboard?</h2>
+        <p>The PCF DHIS2 Dashboard can be downloaded as a metadata package and directly installed into a country’s existing DHIS2 system. For more details on how to download, install and use the package, see installation and user manuals below.</p>
+      </div>
+
+      <div class="pcf-dash-manual-grid">
+        <a class="pcf-dash-manual-item" href="https://drive.google.com/file/d/1CFTeKyOYPmOzekSp7cLOvl2Ew42rx3tK/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Download manual: DHIS2 Fundamentals &amp; Data Entry">
+          <span class="pcf-dash-manual-meta">
+            <span class="pcf-dash-manual-tag">Manual 01</span>
+            <span class="pcf-dash-manual-name">DHIS2 Fundamentals &amp; Data Entry</span>
+          </span>
+          <span class="pcf-dash-manual-cta" aria-hidden="true">
+            <svg class="pcf-dl-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="pcf-dl-arrow"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/></g><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+        </a>
+        <a class="pcf-dash-manual-item" href="https://drive.google.com/file/d/1uiq1u8dgMOUVeYIlfqVsQfIDsIigwnC0/view?usp=share_link" target="_blank" rel="noopener noreferrer" aria-label="Download manual: Data Analytics – Dashboards">
+          <span class="pcf-dash-manual-meta">
+            <span class="pcf-dash-manual-tag">Manual 02</span>
+            <span class="pcf-dash-manual-name">Data Analytics – Dashboards</span>
+          </span>
+          <span class="pcf-dash-manual-cta" aria-hidden="true">
+            <svg class="pcf-dl-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="pcf-dl-arrow"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/></g><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+        </a>
+        <a class="pcf-dash-manual-item" href="https://drive.google.com/file/d/1XqsqCoQkC9dB0LQpUutY5JVqwdtXQGpO/view?usp=share_link" target="_blank" rel="noopener noreferrer" aria-label="Download manual: Data Analytics – Visualiser">
+          <span class="pcf-dash-manual-meta">
+            <span class="pcf-dash-manual-tag">Manual 03</span>
+            <span class="pcf-dash-manual-name">Data Analytics – Visualiser</span>
+          </span>
+          <span class="pcf-dash-manual-cta" aria-hidden="true">
+            <svg class="pcf-dl-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="pcf-dl-arrow"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/></g><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+        </a>
+        <a class="pcf-dash-manual-item" href="https://drive.google.com/file/d/1I3XuuR9jwpT5TB5QGA3r4kY1FJcsaWFZ/view?usp=share_link" target="_blank" rel="noopener noreferrer" aria-label="Download manual: Installing the PCF DHIS2 Dashboard">
+          <span class="pcf-dash-manual-meta">
+            <span class="pcf-dash-manual-tag">Manual 04</span>
+            <span class="pcf-dash-manual-name">Installing the PCF DHIS2 Dashboard</span>
+          </span>
+          <span class="pcf-dash-manual-cta" aria-hidden="true">
+            <svg class="pcf-dl-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="pcf-dl-arrow"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/></g><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DASHBOARD DATA STORAGE: LOCAL OWNERSHIP SPLIT -->
+  <section class="pcf-dash-section is-stone" id="stored">
+    <div class="container">
+      <div class="pcf-dash-split-band">
+        <div class="pcf-dash-split-copy">
+          <span class="pcf-ed-kicker">Dashboard Data Storage</span>
+          <h2>Where is Dashboard data stored?</h2>
+          <p>When the DHIS2 metadata package is installed in a country’s local DHIS2 system, all the data entered into the system is stored alongside the country’s DHIS2 data. All data entered into the PCF DHIS2 Dashboard remains locally stored within that country’s DHIS2 system. Only a country administrator can decide to share access to the PCF Dashboard with other partners.</p>
+        </div>
+        <div class="pcf-dash-storage-diagram" aria-label="Local DHIS2 storage architecture">
+          <div class="pcf-dash-node">
+            <span class="pcf-dash-node-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="4" width="18" height="7"/><rect x="3" y="13" width="18" height="7"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+            </span>
+            <span class="pcf-dash-node-label">Country’s local DHIS2 system</span>
+          </div>
+          <div class="pcf-dash-node">
+            <span class="pcf-dash-node-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </span>
+            <span class="pcf-dash-node-label">Data remains locally stored alongside national DHIS2 data</span>
+          </div>
+          <div class="pcf-dash-node">
+            <span class="pcf-dash-node-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="pcf-dash-node-label">Country administrator controls partner access</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DASHBOARD ADMINISTRATION & PACKAGE DEPLOYMENT -->
+  <section class="pcf-dash-section is-white" id="managed" style="border-bottom:0">
+    <div class="container">
+      <div class="pcf-dash-split-band">
+        <div class="pcf-dash-split-copy">
+          <span class="pcf-ed-kicker">Dashboard Administration</span>
+          <h2>How is the Dashboard managed?</h2>
+          <p>The PCF DHIS2 Dashboard is entirely managed by the country program responsible for managing DHIS2. There will need to be at least one team member designated as an administrator of the PCF DHIS2 Dashboard and that person will be responsible for adding new users to the dashboard in a view or edit capacity. <a href="https://docs.dhis2.org/en/use/user-guides/dhis-core-version-236/configuring-the-system/users-roles-and-groups.html" target="_blank" rel="noopener noreferrer">See here for more information on managing roles within DHIS2.</a></p>
+        </div>
+
+        <div class="pcf-dash-deploy-dock">
+          <h3>Download Package &amp; Indicators</h3>
+          <p>Click the button below to download the installable PCF metadata package and PCF Indicator list.</p>
+          <div class="pcf-dash-deploy-actions">
+            <a class="pcf-dash-btn pcf-dash-btn-primary" href="https://docs.google.com/spreadsheets/d/1Pp2_8HgM9YCQ1iQMAZUiwzmfz6FTaoEx22uKp-OJ4ok/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <span>PCF DHIS2 Dashboard Indicators</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="pcf-dash-btn pcf-dash-btn-secondary" href="https://drive.google.com/file/d/1j_6hlBY17qmhqWnDO7HwIihwfnKJT22M/view?usp=share_link" target="_blank" rel="noopener noreferrer">
+              <span>Installable PCF Metadata Package</span>
+              <svg class="pcf-dl-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pcf-dl-arrow"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/></g><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="center" style="margin-top:56px">
+        <a class="btn btn-secondary" href="pcf.html">← Back to PCF Toolkits</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="assets/layout.js"></script>
+<script>
+(function(){
+  /* Core Architecture interactive switcher */
+  var archBtns = Array.prototype.slice.call(document.querySelectorAll('.pcf-dash-arch-btn'));
+  var previewImg = document.getElementById('arch-preview-img');
+  var archAssets = {
+    'arch-entry': { src: 'assets/img/pcf-dashboard/pcf-1.png', alt: 'PCF DHIS2 Dashboard data entry form' },
+    'arch-dash': { src: 'assets/img/pcf-dashboard/pcf-2.png', alt: 'PCF DHIS2 Dashboard visuals' }
+  };
+  archBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-arch-target');
+      archBtns.forEach(function(b){
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (previewImg && archAssets[key]) {
+        previewImg.src = archAssets[key].src;
+        previewImg.alt = archAssets[key].alt;
+      }
+    });
+  });
+
+  /* Sticky section navigation */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.pcf-sticky-nav a[href^="#"]'));
+  if (!links.length) return;
+  var sections = links.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return { id: id, link: a, el: document.getElementById(id) };
+  }).filter(function(item){ return !!item.el; });
+
+  function setActive(id) {
+    links.forEach(function(l){
+      l.classList.toggle('is-active', l.getAttribute('href') === '#' + id);
+    });
+  }
+
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      setActive(id);
+      var y = target.getBoundingClientRect().top + window.scrollY - 146;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  function updateOnScroll() {
+    var scrollPos = window.scrollY + 175;
+    var activeId = sections[0].id;
+    for (var i = 0; i < sections.length; i++) {
+      var top = sections[i].el.getBoundingClientRect().top + window.scrollY;
+      if (scrollPos >= top) activeId = sections[i].id;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+      activeId = sections[sections.length - 1].id;
+    }
+    setActive(activeId);
+  }
+
+  window.addEventListener('scroll', updateOnScroll, { passive: true });
+  updateOnScroll();
+})();
+</script>
+</body>
+</html>

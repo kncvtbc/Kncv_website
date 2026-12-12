@@ -16,7 +16,7 @@
     ['alumni', 'alumni.html', 'Alumni'],
     ['contact', 'contact.html', 'Contact us'],
   ];
-  const navActive = page === 'course-detail' ? 'courses' : page;
+  const navActive = page === 'course-detail' ? 'courses' : (['pcf', 'pcf-dashboard', 'pcf-templates', 'pcf-ppa', 'pcf-planning'].includes(page) ? 'toolkits' : page);
 
   const skipLink = `<a href="#main-content" class="skip-link">Skip to main content</a>`;
 

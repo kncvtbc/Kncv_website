@@ -1,0 +1,1132 @@
+/* ==========================================================================
+   KNCV TB Plus — PCF Toolkits Editorial Design System
+   Light, spacious, editorial layouts with zero dark headers or generic cards.
+   Strict KNCV Brand Tokens: #1C1D1B (Ink), #E4032E (Red), #FFFFFF, #F6F5F1
+   ========================================================================== */
+
+/* ---------- 1. Light Editorial Masthead ---------- */
+.pcf-ed-header {
+  background: #F6F5F1;
+  border-bottom: 1px solid #E2E2DE;
+  padding: 48px 0 52px;
+}
+.pcf-ed-header-white {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E2DE;
+  padding: 48px 0 52px;
+}
+.pcf-ed-header .breadcrumb,
+.pcf-ed-header-white .breadcrumb {
+  margin-bottom: 20px;
+}
+.pcf-ed-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kncv-red, #E4032E);
+  margin-bottom: 12px;
+}
+.pcf-ed-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--kncv-red, #E4032E);
+}
+.pcf-ed-title {
+  font-family: var(--font-brand);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--kncv-black, #1C1D1B);
+  margin: 0;
+  text-transform: none;
+}
+.pcf-ed-lead {
+  font-size: clamp(16.5px, 1.35vw, 18.5px);
+  line-height: 1.7;
+  color: #3D3F3C;
+  margin: 18px 0 0;
+  max-width: 62ch;
+}
+
+/* ---------- 2. Editorial Index Panel (Light Hero Companion) ---------- */
+.pcf-index-panel {
+  background: #FFFFFF;
+  border: 1px solid #E2E2DE;
+  border-top: 3px solid var(--kncv-red, #E4032E);
+  padding: 24px 26px;
+}
+.pcf-index-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #666864;
+  margin: 0 0 14px;
+  display: block;
+}
+.pcf-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pcf-index-list li + li {
+  border-top: 1px solid #EAEAE6;
+}
+.pcf-index-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  text-decoration: none;
+  color: var(--kncv-black, #1C1D1B);
+  font-size: 15px;
+  font-weight: 700;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+.pcf-index-list a:hover {
+  color: var(--kncv-red, #E4032E);
+  transform: translateX(3px);
+}
+.pcf-index-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--kncv-red, #E4032E);
+  margin-right: 10px;
+}
+
+/* ---------- 3. Asymmetric Editorial Showcase Rows (pcf.html) ---------- */
+.pcf-showcase-band {
+  padding: 72px 0;
+  border-bottom: 1px solid #EAEAE6;
+}
+.pcf-showcase-band.is-stone {
+  background: #F6F5F1;
+}
+.pcf-showcase-band.is-white {
+  background: #FFFFFF;
+}
+.pcf-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+  align-items: center;
+}
+.pcf-showcase-grid.is-reversed .pcf-showcase-copy {
+  order: 2;
+}
+.pcf-showcase-grid.is-reversed .pcf-showcase-visual {
+  order: 1;
+}
+.pcf-big-num {
+  display: block;
+  font-family: var(--font-brand);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: rgba(228, 3, 46, 0.22);
+  margin-bottom: 12px;
+}
+.pcf-showcase-copy h2 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.18;
+  text-transform: none;
+  color: var(--kncv-black, #1C1D1B);
+  margin: 0 0 16px;
+}
+.pcf-showcase-copy p {
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: #3D3F3C;
+  margin: 0 0 26px;
+  max-width: 56ch;
+}
+.pcf-visual-frame {
+  display: block;
+  border: 1px solid #DCDCD6;
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.pcf-visual-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--kncv-black, #1C1D1B);
+  box-shadow: 0 16px 36px rgba(28, 29, 27, 0.08);
+}
+.pcf-visual-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Format Spec Strip (used in PCF templates visual) */
+.pcf-spec-strip {
+  border: 1px solid #DCDCD6;
+  background: #FFFFFF;
+  padding: 28px;
+}
+.pcf-spec-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #EAEAE6;
+}
+.pcf-spec-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.pcf-spec-item:first-child {
+  padding-top: 0;
+}
+.pcf-spec-ext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 6px 12px;
+  background: #F6F5F1;
+  border-left: 3px solid var(--kncv-red, #E4032E);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--kncv-black, #1C1D1B);
+}
+
+/* Wide Editorial Band (Toolkit 04 on pcf.html) */
+.pcf-wide-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: end;
+}
+.pcf-tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.pcf-tool-tag {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--kncv-black, #1C1D1B);
+  background: #FFFFFF;
+  border: 1px solid #DCDCD6;
+  padding: 7px 14px;
+}
+
+/* ---------- 4. Centered Sticky Navigation (Light Theme) ---------- */
+.pcf-sticky-nav {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #E2E2DE;
+  position: sticky;
+  top: 82px;
+  z-index: 50;
+}
+.pcf-sticky-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0;
+  scrollbar-width: none;
+}
+.pcf-sticky-nav-inner::-webkit-scrollbar { display: none; }
+.pcf-sticky-nav a {
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #52544F;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.pcf-sticky-nav a:hover {
+  color: var(--kncv-red, #E4032E);
+  background: #F6F5F1;
+}
+.pcf-sticky-nav a.is-active {
+  color: #FFFFFF;
+  background: var(--kncv-red, #E4032E);
+}
+
+/* ---------- 5. Horizontal Numbered Process Strip (no boxed cards) ---------- */
+.pcf-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid #DCDCD6;
+  border-bottom: 1px solid #DCDCD6;
+  background: #FFFFFF;
+}
+.pcf-process-step {
+  padding: 32px 28px;
+  border-right: 1px solid #EAEAE6;
+}
+.pcf-process-step:last-child {
+  border-right: 0;
+}
+.pcf-process-num {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--kncv-red, #E4032E);
+  margin-bottom: 12px;
+}
+.pcf-process-step h3 {
+  font-size: 19px;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-process-step p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #3D3F3C;
+}
+
+/* ---------- 6. Hairline Directory Rows (Manuals, Templates, Tools) ---------- */
+.pcf-dir-list {
+  border-top: 1px solid #DCDCD6;
+}
+.pcf-dir-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 16px;
+  border-bottom: 1px solid #DCDCD6;
+  text-decoration: none;
+  color: var(--kncv-black, #1C1D1B);
+  transition: background-color 0.16s ease, padding-left 0.16s ease;
+}
+.pcf-dir-row:hover {
+  background: #F6F5F1;
+  padding-left: 22px;
+}
+.pcf-dir-row:hover .pcf-dir-title {
+  color: var(--kncv-red, #E4032E);
+}
+.pcf-dir-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.pcf-dir-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kncv-red, #E4032E);
+  min-width: 28px;
+}
+.pcf-dir-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--kncv-black, #1C1D1B);
+  transition: color 0.16s ease;
+}
+.pcf-dir-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--kncv-red, #E4032E);
+  white-space: nowrap;
+}
+
+/* ---------- 7. Interactive Component Tabs (pcf-dashboard.html) ---------- */
+.pcf-comp-tabs {
+  display: inline-flex;
+  border: 1px solid #DCDCD6;
+  background: #F6F5F1;
+  padding: 4px;
+  margin-bottom: 28px;
+}
+.pcf-comp-tab {
+  border: 0;
+  background: transparent;
+  padding: 10px 20px;
+  font-family: var(--font-brand);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #52544F;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.pcf-comp-tab.is-active {
+  background: #FFFFFF;
+  color: var(--kncv-red, #E4032E);
+  box-shadow: 0 1px 4px rgba(28, 29, 27, 0.08);
+}
+.pcf-comp-panel[hidden] {
+  display: none;
+}
+
+/* ---------- 8. Split Callout Columns (Storage & Admin) ---------- */
+.pcf-callout-band {
+  border-left: 4px solid var(--kncv-red, #E4032E);
+  background: #FFFFFF;
+  padding: 28px 32px;
+  border-top: 1px solid #EAEAE6;
+  border-right: 1px solid #EAEAE6;
+  border-bottom: 1px solid #EAEAE6;
+}
+.pcf-callout-band h2 {
+  font-size: clamp(22px, 2.3vw, 28px);
+  text-transform: none;
+  margin: 0 0 12px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-callout-band p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.72;
+  color: #3D3F3C;
+  max-width: 74ch;
+}
+.pcf-callout-band a {
+  color: var(--kncv-red, #E4032E);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 9. Editorial Planning Tool Rows (pcf-tools-for-planning) ---------- */
+.pcf-tool-editorial-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: start;
+  padding: 36px 0;
+  border-bottom: 1px solid #DCDCD6;
+}
+.pcf-tool-editorial-row:first-child {
+  border-top: 1px solid #DCDCD6;
+}
+.pcf-tool-index {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(228, 3, 46, 0.32);
+}
+.pcf-tool-editorial-row h2 {
+  font-size: 22px;
+  text-transform: none;
+  margin: 0 0 10px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-tool-editorial-row p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #3D3F3C;
+  max-width: 70ch;
+}
+
+/* ---------- 10. Scroll Margins & Responsive ---------- */
+#introduction,
+#used,
+#access,
+#stored,
+#managed {
+  scroll-margin-top: 156px;
+}
+
+@media (max-width: 960px) {
+  .pcf-showcase-grid,
+  .pcf-wide-row,
+  .pcf-process-grid,
+  .pcf-tool-editorial-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pcf-showcase-grid.is-reversed .pcf-showcase-copy,
+  .pcf-showcase-grid.is-reversed .pcf-showcase-visual {
+    order: initial;
+  }
+  .pcf-process-step {
+    border-right: 0;
+    border-bottom: 1px solid #EAEAE6;
+  }
+  .pcf-process-step:last-child {
+    border-bottom: 0;
+  }
+  .pcf-sticky-nav-inner {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .pcf-ed-header,
+  .pcf-ed-header-white {
+    padding: 32px 0 36px;
+  }
+  .pcf-showcase-band {
+    padding: 48px 0;
+  }
+  .pcf-dir-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* ---------- 11. Complete PCF Dashboard Editorial Redesign ---------- */
+.pcf-dash-hero {
+  background: #F6F5F1;
+  border-top: 3px solid var(--kncv-red, #E4032E);
+  padding: 44px 0 56px;
+}
+.pcf-dash-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 52px;
+  align-items: center;
+}
+.pcf-dash-hero-main {
+  min-width: 0;
+}
+.pcf-dash-hero .breadcrumb {
+  margin-bottom: 22px;
+}
+.pcf-dash-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--kncv-red, #E4032E);
+  background: #FFFFFF;
+  border: 1px solid #E2E2DE;
+  border-left: 3px solid var(--kncv-red, #E4032E);
+  padding: 6px 12px;
+  margin-bottom: 18px;
+}
+.pcf-dash-title {
+  font-family: var(--font-brand);
+  font-size: clamp(38px, 4.8vw, 56px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--kncv-black, #1C1D1B);
+  margin: 0 0 20px;
+  text-transform: none;
+}
+.pcf-dash-hero-lead {
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: #3D3F3C;
+  margin: 0 0 28px;
+  max-width: 56ch;
+}
+.pcf-dash-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.pcf-dash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  font-family: var(--font-brand);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.pcf-dash-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+.pcf-dash-btn-primary {
+  background: var(--kncv-red, #E4032E);
+  border-color: var(--kncv-red, #E4032E);
+  color: #FFFFFF;
+}
+.pcf-dash-btn-primary:hover {
+  background: var(--kncv-red-hover, #B80225);
+  border-color: var(--kncv-red-hover, #B80225);
+  color: #FFFFFF;
+}
+.pcf-dash-btn-primary:hover svg {
+  transform: translateX(3px);
+}
+.pcf-dash-btn-secondary {
+  background: #FFFFFF;
+  border-color: #C8C8C2;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dash-btn-secondary:hover {
+  border-color: var(--kncv-black, #1C1D1B);
+  background: #FFFFFF;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dash-btn-secondary:hover svg {
+  transform: translateY(2px);
+}
+.pcf-dash-hero-visual {
+  background: #FFFFFF;
+  border: 1px solid #DCDCD6;
+  padding: 12px;
+  box-shadow: 0 18px 40px rgba(28, 29, 27, 0.06);
+}
+.pcf-dash-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Connected Editorial Underline Section Navigation */
+.pcf-sticky-nav.pcf-dash-subnav {
+  background: #FFFFFF;
+  backdrop-filter: none;
+  border-top: 1px solid #E2E2DE;
+  border-bottom: 1px solid #E2E2DE;
+  top: 82px;
+}
+.pcf-sticky-nav.pcf-dash-subnav .pcf-sticky-nav-inner {
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+}
+.pcf-sticky-nav.pcf-dash-subnav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 22px;
+  border-radius: 0;
+  background: transparent;
+  color: #52544F;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-right: 1px solid #EAEAE6;
+  transition: color 0.16s ease;
+}
+.pcf-sticky-nav.pcf-dash-subnav a:first-child {
+  padding-left: 0;
+}
+.pcf-sticky-nav.pcf-dash-subnav a:last-child {
+  border-right: 0;
+}
+.pcf-sticky-nav.pcf-dash-subnav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--kncv-red, #E4032E);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+.pcf-sticky-nav.pcf-dash-subnav a:hover {
+  background: transparent;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-sticky-nav.pcf-dash-subnav a:hover::after {
+  transform: scaleX(0.45);
+}
+.pcf-sticky-nav.pcf-dash-subnav a.is-active {
+  background: transparent;
+  color: var(--kncv-red, #E4032E);
+}
+.pcf-sticky-nav.pcf-dash-subnav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Introduction: Editorial Lead Spread + Core Architecture Explorer */
+.pcf-dash-section {
+  padding: 76px 0;
+  border-bottom: 1px solid #EAEAE6;
+}
+.pcf-dash-section.is-stone {
+  background: #F6F5F1;
+}
+.pcf-dash-section.is-white {
+  background: #FFFFFF;
+}
+.pcf-dash-lead-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+  gap: 56px;
+  align-items: start;
+  padding-bottom: 56px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid #EAEAE6;
+}
+.pcf-dash-lead-spread h2 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.15;
+  text-transform: none;
+  margin: 0 0 20px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dash-lead-spread p {
+  font-size: 17px;
+  line-height: 1.78;
+  color: #3D3F3C;
+  margin: 0;
+  max-width: 60ch;
+}
+.pcf-dash-arch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: 48px;
+  align-items: start;
+}
+.pcf-dash-arch-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #DCDCD6;
+}
+.pcf-dash-arch-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #DCDCD6;
+  border-left: 3px solid transparent;
+  padding: 20px 18px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-brand);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.pcf-dash-arch-btn:hover {
+  background: #F9F9F7;
+}
+.pcf-dash-arch-btn.is-active {
+  background: #F6F5F1;
+  border-left-color: var(--kncv-red, #E4032E);
+}
+.pcf-dash-arch-num {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kncv-red, #E4032E);
+  margin-bottom: 6px;
+}
+.pcf-dash-arch-title {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--kncv-black, #1C1D1B);
+  margin-bottom: 8px;
+}
+.pcf-dash-arch-desc {
+  display: block;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #52544F;
+}
+
+/* Dashboard Utilisation: Sticky Intro + Vertical Editorial Timeline */
+.pcf-dash-timeline-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: 56px;
+  align-items: start;
+}
+.pcf-dash-timeline-intro h2 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.15;
+  text-transform: none;
+  margin: 0 0 16px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dash-timeline-intro p {
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: #3D3F3C;
+  margin: 0;
+}
+.pcf-dash-timeline {
+  position: relative;
+  border-left: 2px solid #DCDCD6;
+  padding-left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.pcf-dash-step {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #E2E2DE;
+  padding: 26px 28px;
+}
+.pcf-dash-step::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  background: #FFFFFF;
+  border: 3px solid var(--kncv-red, #E4032E);
+}
+.pcf-dash-step h3 {
+  font-size: 19px;
+  text-transform: none;
+  margin: 6px 0 10px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dash-step p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #3D3F3C;
+}
+
+/* Dashboard Access: 2x2 Architectural Manual Grid + Package Bar */
+.pcf-dash-access-head {
+  max-width: 68ch;
+  margin-bottom: 36px;
+}
+.pcf-dash-access-head h2 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.15;
+  text-transform: none;
+  margin: 0 0 14px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dash-access-head p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: #3D3F3C;
+}
+.pcf-dash-manual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.pcf-dash-manual-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #F6F5F1;
+  border: 1px solid #E2E2DE;
+  border-left: 3px solid transparent;
+  padding: 24px 26px;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+.pcf-dash-manual-item:hover {
+  background: #FFFFFF;
+  border-color: #C8C8C2;
+  border-left-color: var(--kncv-red, #E4032E);
+  transform: translateY(-2px);
+}
+.pcf-dash-manual-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pcf-dash-manual-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--kncv-red, #E4032E);
+}
+.pcf-dash-manual-name {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--kncv-black, #1C1D1B);
+  line-height: 1.3;
+}
+.pcf-dash-manual-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--kncv-red, #E4032E);
+  white-space: nowrap;
+}
+
+/* Dashboard Data Storage: Security & Local Ownership Split + Architecture Diagram */
+.pcf-dash-split-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 52px;
+  align-items: center;
+}
+.pcf-dash-split-copy h2 {
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.15;
+  text-transform: none;
+  margin: 0 0 18px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dash-split-copy p {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: #3D3F3C;
+  margin: 0;
+  max-width: 58ch;
+}
+.pcf-dash-split-copy p a {
+  color: var(--kncv-red, #E4032E);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pcf-dash-storage-diagram {
+  background: #FFFFFF;
+  border: 1px solid #DCDCD6;
+  border-top: 3px solid var(--kncv-black, #1C1D1B);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pcf-dash-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #F6F5F1;
+  border: 1px solid #EAEAE6;
+}
+.pcf-dash-node-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border: 1px solid #DCDCD6;
+  color: var(--kncv-red, #E4032E);
+}
+.pcf-dash-node-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.pcf-dash-node-label {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--kncv-black, #1C1D1B);
+  line-height: 1.35;
+}
+
+/* Dashboard Administration + Package & Indicators Deployment Dock */
+.pcf-dash-deploy-dock {
+  background: #F6F5F1;
+  border: 1px solid #DCDCD6;
+  border-top: 3px solid var(--kncv-red, #E4032E);
+  padding: 32px;
+}
+.pcf-dash-deploy-dock h3 {
+  font-size: 22px;
+  text-transform: none;
+  margin: 0 0 10px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dash-deploy-dock p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #3D3F3C;
+  margin: 0 0 24px;
+}
+.pcf-dash-deploy-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pcf-dash-deploy-actions .pcf-dash-btn {
+  justify-content: space-between;
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .pcf-dash-hero-grid,
+  .pcf-dash-lead-spread,
+  .pcf-dash-arch-grid,
+  .pcf-dash-timeline-layout,
+  .pcf-dash-split-band,
+  .pcf-dash-manual-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pcf-dash-lead-spread {
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 600px) {
+  .pcf-dash-hero {
+    padding: 30px 0 38px;
+  }
+  .pcf-dash-section {
+    padding: 52px 0;
+  }
+  .pcf-dash-hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pcf-dash-btn {
+    width: 100%;
+  }
+  .pcf-sticky-nav.pcf-dash-subnav a {
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+  .pcf-dash-timeline {
+    padding-left: 22px;
+  }
+  .pcf-dash-step {
+    padding: 20px;
+  }
+  .pcf-dash-step::before {
+    left: -30px;
+  }
+  .pcf-dash-manual-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* ---------- 12. Modern PCF Templates Header Dock ---------- */
+.pcf-tpl-dock {
+  background: #FFFFFF;
+  border: 1px solid #DCDCD6;
+  border-top: 3px solid var(--kncv-black, #1C1D1B);
+  padding: 24px 26px;
+}
+.pcf-tpl-dock-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #EAEAE6;
+}
+.pcf-tpl-dock-title {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--kncv-black, #1C1D1B);
+  margin-bottom: 3px;
+}
+.pcf-tpl-dock-sub {
+  font-size: 13px;
+  color: #5E605B;
+}
+.pcf-tpl-dock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pcf-tpl-dock-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: #F6F5F1;
+  border: 1px solid #E2E2DE;
+  border-left: 3px solid var(--kncv-red, #E4032E);
+  text-decoration: none;
+  color: var(--kncv-black, #1C1D1B);
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.pcf-tpl-dock-link:hover {
+  background: #FFFFFF;
+  border-color: #C8C8C2;
+  border-left-color: var(--kncv-red, #E4032E);
+  transform: translateX(2px);
+}
+.pcf-tpl-dock-link svg {
+  width: 17px;
+  height: 17px;
+  color: var(--kncv-red, #E4032E);
+  flex-shrink: 0;
+}
+.pcf-action-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.btn-primary .pcf-action-icon,
+.pcf-dash-btn-primary .pcf-action-icon {
+  filter: brightness(0) invert(1);
+}
+.pcf-dir-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pcf-dl-anim {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: var(--kncv-red, #E4032E);
+}
+.btn-primary .pcf-dl-anim,
+.pcf-dash-btn-primary .pcf-dl-anim {
+  width: 17px;
+  height: 17px;
+  color: #FFFFFF;
+}
+.pcf-dash-btn-secondary .pcf-dl-anim {
+  width: 17px;
+  height: 17px;
+  color: var(--kncv-black, #1C1D1B);
+}
+.pcf-dl-anim .pcf-dl-arrow {
+  animation: pcf-dl-drop 1.4s ease-in-out infinite;
+  transform-origin: center;
+}
+a:hover .pcf-dl-anim .pcf-dl-arrow,
+.pcf-dash-manual-item:hover .pcf-dl-anim .pcf-dl-arrow {
+  animation-duration: 0.7s;
+}
+@keyframes pcf-dl-drop {
+  0%, 100% {
+    transform: translateY(-2px);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(2.5px);
+    opacity: 1;
+  }
+}

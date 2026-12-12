@@ -646,7 +646,12 @@ body[data-page="webinars"] .page-hero,
 body[data-page="publications"] .page-hero,
 body[data-page="community"] .page-hero,
 body[data-page="alumni"] .page-hero,
-body[data-page="virtual-marketplace"] .page-hero {
+body[data-page="virtual-marketplace"] .page-hero,
+body[data-page="pcf-dashboard"] .page-hero,
+body[data-page="pcf"] .page-hero,
+body[data-page="pcf-templates"] .page-hero,
+body[data-page="pcf-ppa"] .page-hero,
+body[data-page="pcf-planning"] .page-hero {
   background: linear-gradient(135deg, #F1EFEA 0%, #F7F5F0 62%, #F9ECEE 100%);
   border: none !important;
   padding: 68px 0 56px;
