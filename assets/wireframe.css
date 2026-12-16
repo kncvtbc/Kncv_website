@@ -777,29 +777,29 @@ li a,
   width: 100%;
   overflow: hidden;
   border: 0;
-  aspect-ratio: 4 / 3;
-  background: var(--fill);
+  aspect-ratio: auto;
+  background: #F6F5F1;
 }
 .hero-image-card img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   object-position: center center;
   display: block;
 }
 
 .framed-photo {
   border: 0;
-  aspect-ratio: 1408 / 860;
+  aspect-ratio: auto;
   overflow: hidden;
-  background: var(--fill);
+  background: #F6F5F1;
   max-width: 100%;
 }
 .framed-photo img {
   width: 100%;
-  height: 100%;
+  height: auto;
   max-width: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
   display: block;
 }
@@ -833,22 +833,28 @@ li a,
 }
 /* Compact 190px course thumbnail height preserved per user requirement */
 .card-thumb {
-  height: 190px;
+  aspect-ratio: 4 / 3;
+  height: auto;
   overflow: hidden;
-  background: var(--fill);
+  background: #F6F5F1;
   position: relative;
 }
+#res-card-webinars .card-thumb,
+#res-card-publications .card-thumb,
+#res-card-marketplace .card-thumb {
+  aspect-ratio: 3 / 2;
+}
 .card-thumb-wide {
-  height: 140px;
+  height: 170px;
   overflow: hidden;
-  background: var(--fill);
+  background: #F6F5F1;
   position: relative;
 }
 .card-thumb img,
 .card-thumb-wide img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
   display: block;
   transform: scale(1);
@@ -886,7 +892,7 @@ li a,
   flex: 1 1 280px;
   min-height: 280px;
   overflow: hidden;
-  background: var(--fill);
+  background: #F6F5F1;
 }
 .card-featured-tall .card-body {
   flex: 0 0 auto;
@@ -894,8 +900,8 @@ li a,
 .card-featured-tall .card-thumb-tall img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
+  object-fit: contain;
+  object-position: center center;
   display: block;
   transform: scale(1);
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1329,15 +1335,15 @@ li a,
   border-bottom: none !important;
 }
 .resource-card-thumb {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   position: relative;
   overflow: hidden;
-  background: var(--fill);
+  background: #F6F5F1;
 }
 .resource-card-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 .card.resource-card .card-body {
@@ -2347,8 +2353,9 @@ body[data-page="course-detail"] .page-hero.course-hero,
 .instructor-photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center center;
+  background: #F6F5F1;
   display: block;
 }
 .instructor-badge {
@@ -2487,18 +2494,18 @@ body[data-page="course-detail"] .page-hero.course-hero,
   text-align: right;
 }
 .trailer-frame {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   position: relative;
   overflow: hidden;
-  background: var(--fill);
+  background: #F6F5F1;
   margin-top: 22px;
   border: 0;
 }
 .trailer-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 25%;
+  object-fit: contain;
+  object-position: center center;
   display: block;
 }
 .trailer-play-btn {
@@ -3095,14 +3102,17 @@ body[data-page="course-detail"] .page-hero.course-hero,
 .editorial-card .card-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--fill);
+  background: #F6F5F1;
+}
+#resources-grid .editorial-card .card-media {
+  aspect-ratio: 3 / 2;
 }
 .editorial-card .card-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
   display: block;
   transform: scale(1);
