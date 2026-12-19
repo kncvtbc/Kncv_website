@@ -24,9 +24,7 @@
   <header class="site-header annot" data-note="Global header · official KNCV TB Plus red/black logo">
     <div class="container">
       <a href="index.html" class="logo" id="logo-link">
-        <img src="KNCV_TB_PLUS_ZW.png" alt="KNCV TB Plus" class="kncv-logo-img" />
-        <span class="logo-divider" aria-hidden="true"></span>
-        <span class="logo-title">Knowledge Exchange<small>Global TB Learning &amp; Practice</small></span>
+        <img src="assets/img/kncv-knowledge-red.png" alt="KNCV TB Plus — Knowledge Exchange: Global TB Learning &amp; Practice" class="kncv-logo-img" />
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Primary">
         ${nav.map(n => {
@@ -61,7 +59,7 @@
       <div class="cols">
         <div class="footer-brand-col">
           <a href="index.html" class="logo footer-logo" aria-label="KNCV TB Plus Home">
-            <img src="KNCV_TB_PLUS_W.png" alt="KNCV TB Plus" class="kncv-logo-img-footer" />
+            <img src="assets/img/kncv-knowledge-white.png" alt="KNCV TB Plus — Knowledge Exchange: Global TB Learning &amp; Practice" class="kncv-logo-img-footer" />
           </a>
           <p class="footer-tagline">Together we can end TB.</p>
         </div>

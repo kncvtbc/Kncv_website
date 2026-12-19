@@ -245,7 +245,7 @@ body:not(.hide-notes) .annot[data-note]::before {
   flex-shrink: 0;
 }
 .kncv-logo-img {
-  height: 46px;
+  height: 50px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -2872,14 +2872,15 @@ body[data-page="course-detail"] .page-hero.course-hero,
 .footer-brand-col {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
 }
 .footer-brand-col .footer-logo {
-  justify-content: center;
+  justify-content: flex-start;
 }
 .kncv-logo-img-footer {
-  height: 72px;
+  height: 56px;
+  max-width: 100%;
   width: auto;
   object-fit: contain;
   display: block;
