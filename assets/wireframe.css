@@ -3802,4 +3802,240 @@ main img:not(.kncv-logo-img):not(.kncv-logo-img-footer) {
   }
 }
 
+/* ---------- Interactive Global Partners World Map (about.html) ---------- */
+.kncv-map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.kncv-map-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-brand);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+.kncv-map-filter:hover {
+  border-color: var(--kncv-black);
+  color: var(--kncv-black);
+}
+.kncv-map-filter.is-active {
+  background: var(--kncv-black);
+  border-color: var(--kncv-black);
+  color: var(--kncv-white);
+}
+.kncv-map-filter-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.kncv-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.kncv-map-layout.has-detail {
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+.kncv-map-stage {
+  position: relative;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.kncv-map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kncv-map-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
+}
+.kncv-map-hotspot::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 2px rgba(28, 29, 27, 0.35);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.kncv-map-hotspot:hover::after,
+.kncv-map-hotspot:focus-visible::after,
+.kncv-map-hotspot.is-active::after {
+  opacity: 1;
+  transform: scale(1.1);
+}
+.kncv-map-hotspot:hover {
+  transform: translate(-50%, -50%) scale(1.18);
+}
+.kncv-map-hotspot:focus-visible {
+  outline: 2px solid var(--kncv-red);
+  outline-offset: 2px;
+}
+.kncv-map-hotspot.is-dimmed {
+  opacity: 0.15;
+  pointer-events: none;
+}
+.kncv-map-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--kncv-black);
+  color: var(--kncv-white);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 6;
+}
+.kncv-map-hotspot:hover .kncv-map-tooltip,
+.kncv-map-hotspot:focus-visible .kncv-map-tooltip {
+  opacity: 1;
+}
+
+/* Partner Detail Side Panel */
+.kncv-map-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--kncv-red);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.kncv-map-layout.has-detail .kncv-map-panel {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+.kncv-map-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-2);
+}
+.kncv-map-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.kncv-map-panel-title {
+  font-size: 22px;
+  margin: 0;
+  color: var(--kncv-black);
+  line-height: 1.2;
+}
+.kncv-map-panel-sub {
+  font-size: 14px;
+  color: var(--ink-3);
+  margin: 4px 0 0;
+}
+.kncv-map-close {
+  appearance: none;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--kncv-black);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+.kncv-map-close:hover {
+  background: var(--fill-2);
+}
+.kncv-map-panel-logo {
+  max-height: 44px;
+  width: auto;
+  margin-bottom: 14px;
+  display: block;
+}
+.kncv-map-panel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.kncv-map-panel-desc {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.kncv-map-panel [hidden] {
+  display: none !important;
+}
+.kncv-map-panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--kncv-red);
+  text-decoration: none;
+}
+.kncv-map-panel-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .kncv-map-layout.has-detail {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .kncv-map-hotspot {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 
