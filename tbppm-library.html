@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Archive · TBPPM Digital Library · KNCV Knowledge Exchange</title>
+<meta name="description" content="Search and filter all 860 curated TBPPM Digital Library research papers, policy documents, webinars, features, and technical guides.">
+<link rel="stylesheet" href="assets/wireframe.css">
+<link rel="stylesheet" href="assets/tbppm.css">
+<style>
+.tbppm-doc-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  transition: opacity 0.22s var(--tdl-ease), transform 0.22s var(--tdl-ease);
+}
+.tbppm-doc-list.is-transitioning {
+  opacity: 0.35;
+  transform: translateY(5px);
+}
+#tbppm-cat-tabs {
+  flex-wrap: wrap;
+  gap: 2px 22px;
+}
+.tdl-archive-select {
+  height: 40px;
+  padding: 0 28px 0 12px;
+  font-family: var(--font-brand);
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid #D5D3CB;
+  border-radius: var(--tdl-radius);
+  background: #FFFFFF;
+  color: var(--kncv-black);
+  cursor: pointer;
+}
+.tdl-archive-select:focus {
+  outline: none;
+  border-color: var(--kncv-black);
+  box-shadow: 0 0 0 3px rgba(28, 29, 27, 0.08);
+}
+.tdl-load-more {
+  margin-top: 32px;
+  text-align: center;
+}
+.tdl-load-more-btn {
+  padding: 10px 22px;
+  background: #FFFFFF;
+  border: 1px solid #D5D3CB;
+  border-radius: var(--tdl-radius-sm);
+  font-family: var(--font-brand);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--kncv-black);
+  cursor: pointer;
+  transition: border-color 0.16s var(--tdl-ease), color 0.16s var(--tdl-ease), transform 0.14s var(--tdl-ease);
+}
+.tdl-load-more-btn:focus-visible {
+  outline: 2px solid var(--kncv-red);
+  outline-offset: 2px;
+}
+.tdl-load-more-btn:hover {
+  border-color: var(--kncv-red);
+  color: var(--kncv-red);
+}
+.tdl-load-more-btn:active {
+  transform: scale(0.97);
+}
+@media (max-width: 1024px) {
+  .tbppm-doc-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .tbppm-doc-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tdl-archive-select {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body data-page="tbppm" class="hide-notes tdl-page">
+<main id="main-content" tabindex="-1">
+
+  <!-- 1. EDITORIAL MASTHEAD HEADER -->
+  <section class="tdl-header" aria-labelledby="tdl-page-title">
+    <div class="tdl-masthead-wrap">
+      <div class="container">
+        <div class="tdl-masthead">
+          <div class="tdl-masthead-main">
+            <h1 id="tdl-page-title">Full Document Archive</h1>
+            <p class="tbppm-sub-meta-line">Search across all <strong>860</strong> indexed documents and <strong>13</strong> collections.</p>
+            <a class="tbppm-sub-back" href="tbppm.html#topic-collections">&larr; All collections</a>
+          </div>
+          <figure class="tdl-masthead-media">
+            <img src="assets/img/cocoon/cocoon-2642.jpg" alt="Global TB experts collaborating around a workshop conference table" width="2000" height="1333" loading="eager" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MODERN TOOLBAR, CATEGORY TABS & 3-COLUMN DOCUMENT GRID -->
+  <section class="tbppm-sub-body">
+    <div class="container">
+      <div class="tbppm-toolbar" role="region" aria-label="Search and filter controls">
+        <div class="tbppm-toolbar-left">
+          <div class="tbppm-search-wrap">
+            <svg class="tbppm-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="tbppm-search" class="tbppm-search" placeholder="Search titles, topics, or keywords..." aria-label="Search TBPPM Library" autocomplete="off">
+            <button type="button" class="tbppm-search-clear" id="tbppm-search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <select id="tbppm-sub-select" class="tdl-archive-select" aria-label="Filter by subfolder">
+            <option value="">All subfolders</option>
+          </select>
+        </div>
+        <div class="tbppm-toolbar-right">
+          <span class="tbppm-active-cat-label" id="tbppm-active-cat" hidden></span>
+          <span class="tbppm-result-count" id="tbppm-lib-status" aria-live="polite">Loading library archive...</span>
+          <button type="button" class="tbppm-clear-filters" id="tbppm-clear-filters" hidden>Clear filters</button>
+        </div>
+      </div>
+
+      <div class="tbppm-sub-chips" id="tbppm-cat-tabs" role="tablist" aria-label="TBPPM Library collections"></div>
+      <div class="tbppm-doc-list" id="tbppm-doc-list"></div>
+      <div class="tbppm-empty" id="tbppm-empty" hidden>
+        <p id="tbppm-empty-text">No documents match your current filter.</p>
+        <button type="button" class="tbppm-clear-filters" id="tbppm-empty-reset">Clear filters</button>
+      </div>
+      <div class="tdl-load-more">
+        <button type="button" class="tdl-load-more-btn" id="tbppm-load-more" hidden>Load more documents</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="assets/layout.js"></script>
+<script src="assets/tbppm-quickfind.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var searchEl = document.getElementById('tbppm-search');
+  var clearSearchEl = document.getElementById('tbppm-search-clear');
+  var subEl = document.getElementById('tbppm-sub-select');
+  var tabsEl = document.getElementById('tbppm-cat-tabs');
+  var statusEl = document.getElementById('tbppm-lib-status');
+  var activeCatEl = document.getElementById('tbppm-active-cat');
+  var clearAllEl = document.getElementById('tbppm-clear-filters');
+  var listEl = document.getElementById('tbppm-doc-list');
+  var emptyEl = document.getElementById('tbppm-empty');
+  var emptyTextEl = document.getElementById('tbppm-empty-text');
+  var emptyResetEl = document.getElementById('tbppm-empty-reset');
+  var moreBtn = document.getElementById('tbppm-load-more');
+
+  var ALL_ITEMS = [];
+  var activeCat = params.get('cat') || 'all';
+  var activeSub = params.get('sub') || '';
+  var query = params.get('q') || '';
+  var visibleLimit = 30;
+  var DOC_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+  if (searchEl && query) searchEl.value = query;
+
+  function formatSize(kb) {
+    return kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+  }
+
+  function extractYear(title) {
+    var m = String(title || '').match(/(?:^|[^\d])(19\d{2}|20[0-2]\d)(?:$|[^\d])/g);
+    if (!m) return 0;
+    var best = 0;
+    m.forEach(function (s) {
+      var y = parseInt(s.replace(/[^\d]/g, ''), 10);
+      if (y >= 1980 && y <= 2026 && y > best) best = y;
+    });
+    return best;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderTabs() {
+    var counts = {};
+    ALL_ITEMS.forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+    var cats = Object.keys(counts).sort();
+    var html = '<button type="button" role="tab" aria-selected="' + (activeCat === 'all') + '" class="tbppm-chip' + (activeCat === 'all' ? ' is-active' : '') + '" data-cat="all">All <span class="tbppm-chip-count">' + ALL_ITEMS.length + '</span></button>';
+    cats.forEach(function (c) {
+      var on = activeCat === c;
+      html += '<button type="button" role="tab" aria-selected="' + on + '" class="tbppm-chip' + (on ? ' is-active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + ' <span class="tbppm-chip-count">' + counts[c] + '</span></button>';
+    });
+    tabsEl.innerHTML = html;
+    tabsEl.querySelectorAll('.tbppm-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCat = btn.getAttribute('data-cat');
+        activeSub = '';
+        visibleLimit = 30;
+        renderTabs();
+        populateSubs();
+        renderList(true);
+      });
+    });
+  }
+
+  function populateSubs() {
+    var subs = {};
+    ALL_ITEMS.forEach(function (it) {
+      if ((activeCat === 'all' || it.cat === activeCat) && it.sub) subs[it.sub] = (subs[it.sub] || 0) + 1;
+    });
+    var list = Object.keys(subs).sort();
+    subEl.innerHTML = '<option value="">All subfolders (' + list.length + ')</option>' +
+      list.map(function (s) {
+        return '<option value="' + esc(s) + '"' + (activeSub === s ? ' selected' : '') + '>' + esc(s) + ' (' + subs[s] + ')</option>';
+      }).join('');
+  }
+
+  function renderList(animate) {
+    var q = query.trim().toLowerCase();
+    var hasFilters = activeCat !== 'all' || !!activeSub || !!q;
+    if (clearSearchEl) clearSearchEl.hidden = !query.trim();
+    if (clearAllEl) clearAllEl.hidden = !hasFilters;
+    if (activeCatEl) {
+      activeCatEl.hidden = activeCat === 'all';
+      if (activeCat !== 'all') activeCatEl.textContent = activeCat;
+    }
+
+    var doRender = function () {
+      var filtered = ALL_ITEMS.filter(function (it) {
+        if (activeCat !== 'all' && it.cat !== activeCat) return false;
+        if (activeSub && it.sub !== activeSub) return false;
+        if (q) return it.title.toLowerCase().indexOf(q) !== -1 || it.cat.toLowerCase().indexOf(q) !== -1 || (it.sub && it.sub.toLowerCase().indexOf(q) !== -1);
+        return true;
+      });
+
+      filtered.sort(function (a, b) {
+        return a.title.localeCompare(b.title);
+      });
+
+      var shown = filtered.slice(0, visibleLimit);
+      statusEl.textContent = 'Showing ' + shown.length + ' of ' + filtered.length + ' documents';
+      if (!shown.length) {
+        listEl.innerHTML = '';
+        emptyEl.hidden = false;
+        if (emptyTextEl) {
+          emptyTextEl.textContent = q ? 'No documents matched "' + query.trim() + '".' : 'No documents match your current filter.';
+        }
+        moreBtn.hidden = true;
+        listEl.classList.remove('is-transitioning');
+        return;
+      }
+      emptyEl.hidden = true;
+      listEl.innerHTML = shown.map(function (it, idx) {
+        var href = '/tbppm-files/' + it.rel.split('/').map(encodeURIComponent).join('/');
+        var extClass = 'is-' + String(it.ext || 'file').toLowerCase().replace(/[^a-z0-9]/g, '');
+        var yearHtml = it._year ? '<span class="tbppm-doc-year">' + it._year + '</span>' : '';
+        var delay = Math.min(idx * 24, 210);
+        var meta = esc(it.cat + (it.sub ? ' · ' + it.sub : ''));
+        return '<article class="tbppm-doc-row is-entering" style="animation-delay:' + delay + 'ms">' +
+          '<div class="tbppm-doc-top">' +
+            '<div class="tbppm-doc-ext ' + extClass + '" aria-hidden="true">' + DOC_ICON + '<span>' + esc(it.ext) + '</span></div>' +
+            '<div class="tbppm-doc-top-meta">' + yearHtml + '<span>' + formatSize(it.sizeKb) + '</span></div>' +
+          '</div>' +
+          '<div class="tbppm-doc-main">' +
+            '<h3 class="tbppm-doc-title" title="' + esc(it.title) + '"><a href="' + href + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a></h3>' +
+            '<span class="tbppm-doc-meta" title="' + meta + '">' + meta + '</span>' +
+          '</div>' +
+          '<div class="tbppm-doc-actions">' +
+            '<a class="tbppm-doc-preview" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(it.title) + '">Open <span aria-hidden="true">&rarr;</span></a>' +
+            '<a class="tbppm-doc-open" href="' + href + '" download aria-label="Download ' + esc(it.title) + '" title="Download file"><img src="assets/img/download-icon.gif" alt="" width="18" height="18"></a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      moreBtn.hidden = shown.length >= filtered.length;
+      listEl.classList.remove('is-transitioning');
+    };
+
+    if (animate) {
+      listEl.classList.add('is-transitioning');
+      setTimeout(doRender, 110);
+    } else {
+      doRender();
+    }
+  }
+
+  function resetAll() {
+    activeCat = 'all';
+    activeSub = '';
+    query = '';
+    visibleLimit = 30;
+    if (searchEl) searchEl.value = '';
+    renderTabs();
+    populateSubs();
+    renderList(true);
+  }
+
+  searchEl.addEventListener('input', function () { query = searchEl.value; visibleLimit = 30; renderList(false); });
+  clearSearchEl.addEventListener('click', function () { query = ''; searchEl.value = ''; searchEl.focus(); visibleLimit = 30; renderList(true); });
+  subEl.addEventListener('change', function () { activeSub = subEl.value; visibleLimit = 30; renderList(true); });
+  clearAllEl.addEventListener('click', resetAll);
+  emptyResetEl.addEventListener('click', resetAll);
+  moreBtn.addEventListener('click', function () { visibleLimit += 30; renderList(false); });
+
+  document.addEventListener('click', function (e) {
+    var dl = e.target.closest('.tbppm-doc-open');
+    if (!dl) return;
+    dl.classList.add('is-saved');
+    setTimeout(function () { dl.classList.remove('is-saved'); }, 1200);
+  });
+
+  fetch('assets/tbppm-library.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      data.forEach(function (it) { it._year = extractYear(it.title); });
+      ALL_ITEMS = data;
+      renderTabs();
+      populateSubs();
+      renderList(false);
+    })
+    .catch(function () { statusEl.textContent = 'Unable to load TBPPM Library index.'; });
+})();
+</script>
+</body>
+</html>

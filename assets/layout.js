@@ -29,7 +29,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Primary">
         ${nav.map(n => {
           if (n[0] === 'resources') {
-            const isAct = ['resources', 'webinars', 'publications', 'virtual-marketplace'].includes(page);
+            const isAct = ['resources', 'webinars', 'publications', 'virtual-marketplace', 'tbppm'].includes(page);
             return `
             <div class="nav-item-dropdown">
               <a id="nav-resources" class="${isAct ? 'active' : ''}" href="resources.html" aria-haspopup="true" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px" ${isAct ? 'aria-current="page"' : ''}>

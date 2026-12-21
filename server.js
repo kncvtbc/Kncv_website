@@ -13,20 +13,40 @@ const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
-  '.pdf': 'application/pdf'
+  '.pdf': 'application/pdf',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.ppt': 'application/vnd.ms-powerpoint',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.doc': 'application/msword',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.xls': 'application/vnd.ms-excel'
 };
 
+const TBPPM_LIB_ROOT = path.resolve(ROOT, 'scratch/tbppm_zip/TBPPM Library');
+
 const server = http.createServer((req, res) => {
-  let reqPath = decodeURI(req.url.split('?')[0]);
+  let reqPath = decodeURIComponent(req.url.split('?')[0]);
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
-  
-  let filePath = path.normalize(path.join(ROOT, reqPath));
-  if (!filePath.startsWith(ROOT)) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
+
+  let filePath;
+  if (reqPath.startsWith('/tbppm-files/')) {
+    const rel = reqPath.slice('/tbppm-files/'.length);
+    filePath = path.resolve(TBPPM_LIB_ROOT, rel);
+    if (!filePath.startsWith(TBPPM_LIB_ROOT + path.sep)) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
+  } else {
+    filePath = path.normalize(path.join(ROOT, reqPath));
+    if (!filePath.startsWith(ROOT)) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
   }
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
