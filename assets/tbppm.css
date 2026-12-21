@@ -100,21 +100,12 @@
   pointer-events: none;
 }
 
-/* Per-photo face-safe framing calibrated for 440px full-width background */
-.tdl-masthead-media img[src*="cocoon-2709"] { object-position: center 27%; }
-.tdl-masthead-media img[src*="cocoon-5808"] { object-position: center 24%; }
-.tdl-masthead-media img[src*="cocoon-2030"] { object-position: center 24%; }
-.tdl-masthead-media img[src*="cocoon-2642"] { object-position: center 30%; }
-.tdl-masthead-media img[src*="cocoon-5154"] { object-position: center 38%; }
-.tdl-masthead-media img[src*="cocoon-2237"] { object-position: center 16%; }
-.tdl-masthead-media img[src*="cocoon-2711"] { object-position: center 34%; }
-.tdl-masthead-media img[src*="cocoon-2675"] { object-position: center 16%; }
-.tdl-masthead-media img[src*="cocoon-2650"] { object-position: center 22%; }
-.tdl-masthead-media img[src*="cocoon-3802"] { object-position: center 22%; }
-.tdl-masthead-media img[src*="cocoon-2636"] { object-position: center 28%; }
-.tdl-masthead-media img[src*="cocoon-2637"] { object-position: center 26%; }
-.tdl-masthead-media img[src*="cocoon-4726"] { object-position: center 20%; }
-.tdl-masthead-media img[src*="cocoon-5809"] { object-position: center 22%; }
+/* Balanced framing for faceless 16:9 editorial TBPPM hero imagery */
+.tdl-masthead-media img { object-position: center center; }
+.tdl-masthead-media img[src*="hero-library"] { object-position: center 54%; }
+.tdl-masthead-media img[src*="financing-in-tb"] { object-position: center 45%; }
+.tdl-masthead-media img[src*="tb-guidelines"] { object-position: center 45%; }
+.tdl-masthead-media img[src*="tb-and-covid-19"] { object-position: center 48%; }
 
 .tdl-masthead-main h1 {
   font-size: clamp(28px, 3vw, 40px);
