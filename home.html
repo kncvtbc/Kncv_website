@@ -16,9 +16,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px;
+  padding: 0;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -40,6 +38,7 @@
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
 }
 .home-toolkit-card:hover {
   border-color: rgba(228, 3, 46, 0.35);
@@ -48,6 +47,48 @@
 }
 .home-toolkit-card:hover::before {
   transform: scaleX(1);
+}
+.home-toolkit-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #F6F5F1;
+  border-bottom: 1px solid var(--line-2);
+}
+.home-toolkit-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-toolkit-media.is-dat img {
+  object-fit: cover;
+  object-position: center 34%;
+}
+.home-toolkit-media.is-stool img {
+  object-fit: cover;
+  object-position: center top;
+}
+.home-toolkit-media.is-pcf img {
+  object-fit: cover;
+  object-position: center center;
+}
+.home-toolkit-media.is-stigma img {
+  object-fit: cover;
+  object-position: center 15%;
+}
+.home-toolkit-card:hover .home-toolkit-media img {
+  transform: scale(1.035);
+}
+.home-toolkit-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  gap: 16px;
+  padding: 20px 22px 22px;
 }
 .home-toolkit-card h3 {
   font-size: 18px;
@@ -68,20 +109,56 @@
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--line-2);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--ink-2);
+}
+#home-courses-grid .card-thumb img {
+  object-fit: cover;
+  object-position: center 15%;
+}
+#home-courses-grid #course-card-1 .card-thumb img {
+  object-position: center top;
 }
 #home-courses-grid .card-body h3 {
   font-size: 20px;
   line-height: 1.3;
 }
 #home-courses-grid .card-body p {
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.6;
 }
 #home-courses-grid .card-foot {
   font-size: 14.5px;
+}
+.home-courses-signup {
+  margin-top: 32px;
+  padding: 20px 26px;
+  background: #F6F5F1;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--kncv-red);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.home-courses-signup p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--kncv-black);
+}
+#home-resources-grid .card-thumb img {
+  object-fit: cover;
+  object-position: center 25%;
+}
+#home-resources-grid #res-card-publications .card-thumb img {
+  object-fit: cover;
+  object-position: center 38%;
+}
+.home-who-copy p + p {
+  margin-top: 14px;
 }
 .home-partners-row {
   display: flex;
@@ -110,18 +187,45 @@
   font-size: 15px;
   color: var(--ink-2);
 }
+.hero {
+  padding: 100px 0;
+}
+.hero .split {
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 52px;
+}
 .hero .lead {
   font-size: 20px;
   line-height: 1.65;
+}
+.hero-image-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 20%;
 }
 @media (max-width: 1024px) {
   .home-toolkits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 960px) {
+  .hero {
+    padding: 80px 0;
+  }
+  .hero .split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
 @media (max-width: 600px) {
+  .hero {
+    padding: 56px 0;
+  }
   .home-toolkits-grid {
     grid-template-columns: 1fr;
+  }
+  .home-courses-signup {
+    padding: 18px;
   }
 }
 </style>
@@ -133,7 +237,7 @@
     <div class="container split">
       <div>
         <h1>Learn and<br>share with us!</h1>
-        <p class="lead">At KNCV, we believe knowledge only makes a difference when it is shared. Here, we share what we have learned with everyone working to end the disease.</p>
+        <p class="lead">At KNCV TB Plus, we believe that knowledge only makes a difference when it is shared. That is why we make our knowledge, expertise and experience available to everyone working to end tuberculosis and address related health challenges.</p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" id="hero-cta-explore" href="courses.html">Explore our courses →</a>
@@ -142,7 +246,7 @@
 
       <div class="hero-showcase reveal">
         <div class="hero-image-card">
-          <img src="assets/img/cocoon/cocoon-2237.jpg" alt="KNCV healthcare workers standing together in a clinic">
+          <img src="assets/img/home/hero.jpg" alt="KNCV laboratory specialists collaborating around a diagnostic instrument" loading="eager">
         </div>
       </div>
     </div>
@@ -155,21 +259,21 @@
         <div>
           <span class="eyebrow">Course Catalogue</span>
           <h2>Courses</h2>
-          <p>Developed and taught by KNCV experts, in close collaboration with national programmes, and built on real cases from our projects.</p>
+          <p>Developed and delivered by KNCV experts in close collaboration with national programmes and academic partners and grounded in real-world cases from our projects.</p>
         </div>
         <a class="link-arrow" id="featured-all-courses" href="courses.html">View all courses →</a>
       </div>
       <div class="grid g3" id="home-courses-grid">
         <a class="card reveal" href="simple-one-step-sos-stool-testing-for-tuberculosis.html" id="course-card-1">
           <div class="card-thumb">
-            <img src="assets/img/cocoon/cocoon-2709.jpg" alt="Laboratory specialist operating a GeneXpert machine for TB diagnosis">
+            <img src="assets/img/home/course-sos.jpg" alt="Laboratory technician and KNCV specialist preparing stool testing samples next to a GeneXpert machine" loading="lazy">
           </div>
           <div class="card-body">
             <div class="meta"><span class="tag">Course 1</span></div>
             <h3>Simple one-step (SOS) stool testing</h3>
-            <p>Young children can’t easily produce sputum, so KNCV developed a simple stool test. Run it on the GeneXpert machines you already have.</p>
+            <p>Young children often struggle to produce sputum, so KNCV developed a simple method for testing stool samples for TB using the GeneXpert machines already available in your laboratory.</p>
             <div class="home-course-meta">
-              <span><strong>Designed for:</strong> Laboratory staff and paediatric clinicians</span>
+              <span><strong>Designed for:</strong> Laboratory staff</span>
               <span><strong>Course lead:</strong> Petra de Haas</span>
             </div>
           </div>
@@ -178,12 +282,12 @@
 
         <a class="card reveal" href="source-and-contact-investigation-for-tuberculosis.html" id="course-card-2">
           <div class="card-thumb">
-            <img src="assets/img/cocoon/cocoon-2755.jpg" alt="Community health worker conducting household tuberculosis contact investigation">
+            <img src="assets/img/home/course-contact-investigation.jpg" alt="Community health worker leading an outdoor tuberculosis contact investigation discussion with local residents" loading="lazy">
           </div>
           <div class="card-body">
             <div class="meta"><span class="tag">Course 2</span></div>
             <h3>Source and contact investigation</h3>
-            <p>Between 2018 and 2021, only 3% of household contacts aged 5 and over received preventive treatment. Plan and run contact investigation that closes this gap, in 8 weeks.</p>
+            <p>Between 2018 and 2021, only 3% of household contacts aged five and older received TB preventive treatment. In just eight weeks, learn how to plan and implement effective contact investigation to help close this gap.</p>
             <div class="home-course-meta">
               <span><strong>Designed for:</strong> Programme managers and community health workers</span>
               <span><strong>Course lead:</strong> To be confirmed</span>
@@ -194,19 +298,25 @@
 
         <a class="card reveal" href="implementation-research-for-tuberculosis.html" id="course-card-3">
           <div class="card-thumb">
-            <img src="assets/img/cocoon/cocoon-5154.jpg" alt="Programme staff and researchers in a KNCV training workshop">
+            <img src="assets/img/cocoon/cocoon-5154.jpg" alt="Programme staff and researchers in a KNCV training workshop" loading="lazy">
           </div>
           <div class="card-body">
             <div class="meta"><span class="tag">Course 3</span></div>
-            <h3>Implementation research</h3>
-            <p>Proven tools often fall short in routine health systems. Use implementation research to find out why, and what works.</p>
+            <h3>Methods for Implementation Research in Public Health: Case Studies from TB Programmes</h3>
+            <p>Evidence-based interventions often fail to become part of routine practice. Learn how to use implementation research to understand why, identify barriers and determine what works in real-world health systems.</p>
             <div class="home-course-meta">
-              <span><strong>Designed for:</strong> Researchers, programme staff and students</span>
-              <span><strong>Course lead:</strong> Degu</span>
+              <span><strong>Designed for:</strong> Researchers, programme staff, postgraduate students and fellows.</span>
+              <span><strong>Course lead:</strong> Degu Jerene, MD, PhD, MBA</span>
+              <span><strong>Co-lead:</strong> Christopher Pell, PhD</span>
             </div>
           </div>
           <div class="card-foot"><span>View the implementation research course</span><span class="link-arrow">→</span></div>
         </a>
+      </div>
+
+      <div class="home-courses-signup reveal">
+        <p>Hear when registration opens.</p>
+        <a class="btn btn-secondary" id="home-course-updates" href="contact.html">Get course updates →</a>
       </div>
     </div>
   </section>
@@ -218,38 +328,58 @@
         <div>
           <span class="eyebrow">Implementation Tools</span>
           <h2>Toolkits</h2>
-          <p>Practical tools developed with national programmes and communities, ready to adapt to your own context.</p>
+          <p>Practical tools developed in collaboration with national programmes and communities, ready to be adapted to your local context.</p>
         </div>
-        <a class="link-arrow" href="toolkits.html">Explore all toolkits →</a>
+        <a class="link-arrow" href="toolkits.html">See all toolkits →</a>
       </div>
       <div class="home-toolkits-grid reveal">
-        <a class="home-toolkit-card" href="toolkits.html">
-          <div>
-            <h3>People-centred framework</h3>
-            <p>Plan health services around what patients need.</p>
+        <a class="home-toolkit-card" href="pcf.html">
+          <div class="home-toolkit-media is-pcf">
+            <img src="assets/img/home/toolkit-pcf.jpg" alt="Smiling young children waving outdoors in a rural community courtyard" loading="lazy">
           </div>
-          <span class="link-arrow">View toolkit →</span>
+          <div class="home-toolkit-body">
+            <div>
+              <h3>People-centred framework</h3>
+              <p>Design and plan health services around the needs of the people they serve.</p>
+            </div>
+            <span class="link-arrow">View toolkit →</span>
+          </div>
         </a>
-        <a class="home-toolkit-card" href="toolkits.html">
-          <div>
-            <h3>Digital adherence technologies</h3>
-            <p>Choose digital tools that help people finish their treatment.</p>
+        <a class="home-toolkit-card" href="toolkits.html#dat">
+          <div class="home-toolkit-media is-dat">
+            <img src="assets/img/home/toolkit-dat.jpg" alt="Healthcare worker inspecting a white electronic smart pillbox for digital adherence monitoring" loading="lazy">
           </div>
-          <span class="link-arrow">View toolkit →</span>
+          <div class="home-toolkit-body">
+            <div>
+              <h3>Digital adherence technologies</h3>
+              <p>Choose digital tools that support people in successfully completing their treatment.</p>
+            </div>
+            <span class="link-arrow">View toolkit →</span>
+          </div>
         </a>
-        <a class="home-toolkit-card" href="toolkits.html">
-          <div>
-            <h3>SOS stool testing</h3>
-            <p>Bench guides and job aids for laboratories starting stool testing.</p>
+        <a class="home-toolkit-card" href="toolkits.html#stool-testing">
+          <div class="home-toolkit-media is-stool">
+            <img src="assets/img/home/toolkit-stool.jpg" alt="Laboratory technician in protective gear preparing a stool sample tube for TB testing" loading="lazy">
           </div>
-          <span class="link-arrow">View toolkit →</span>
+          <div class="home-toolkit-body">
+            <div>
+              <h3>SOS stool testing</h3>
+              <p>Practical bench guides and job aids to help laboratories introduce stool testing for TB.</p>
+            </div>
+            <span class="link-arrow">View toolkit →</span>
+          </div>
         </a>
-        <a class="home-toolkit-card" href="toolkits.html">
-          <div>
-            <h3>Stigma reduction</h3>
-            <p>Understand and reduce the stigma that keeps people away from care.</p>
+        <a class="home-toolkit-card" href="toolkits.html#stigma">
+          <div class="home-toolkit-media is-stigma">
+            <img src="assets/img/home/toolkit-stigma.jpg" alt="Children illustrating the impact of TB stigma and social exclusion outside a doorway" loading="lazy">
           </div>
-          <span class="link-arrow">View toolkit →</span>
+          <div class="home-toolkit-body">
+            <div>
+              <h3>Stigma reduction</h3>
+              <p>Understand and reduce the stigma that prevents people from seeking and accessing care.</p>
+            </div>
+            <span class="link-arrow">View toolkit →</span>
+          </div>
         </a>
       </div>
     </div>
@@ -266,39 +396,39 @@
         </div>
         <a class="btn btn-secondary" id="featured-all-resources" href="resources.html">View all resources →</a>
       </div>
-      <div class="grid g3">
+      <div class="grid g3" id="home-resources-grid">
         <a class="card reveal" href="webinars.html" id="res-card-webinars">
           <div class="card-thumb">
-            <img src="assets/img/cocoon/cocoon-5961.jpg" alt="KNCV speakers presenting on stage during knowledge exchange event">
+            <img src="assets/img/home/resources-webinars.jpg" alt="Colleagues collaborating around a meeting table during a knowledge exchange session" loading="lazy">
           </div>
           <div class="card-body">
             <div class="meta"><span class="tag">Webinars</span></div>
             <h3>Webinars</h3>
-            <p>Knowledge and experience exchange with national programmes, partners and civil society.</p>
+            <p>Exchange knowledge, share experiences and learn from national programmes, partners and civil society.</p>
           </div>
           <div class="card-foot"><span>Access our webinars</span><span class="link-arrow">→</span></div>
         </a>
 
         <a class="card reveal" href="publications.html" id="res-card-publications">
           <div class="card-thumb">
-            <img src="assets/img/cocoon/cocoon-5936.jpg" alt="KNCV TB Plus printed publications and materials on display">
+            <img src="assets/img/home/resources-publications.jpg" alt="Researcher presenting mixed-methods study findings at the World Conference on Lung Health" loading="lazy">
           </div>
           <div class="card-body">
             <div class="meta"><span class="tag">Publications</span></div>
             <h3>Publications</h3>
-            <p>KNCV publishes an average of 50 peer-reviewed papers a year.</p>
+            <p>KNCV publishes an average of 50 peer-reviewed scientific papers each year.</p>
           </div>
-          <div class="card-foot"><span>Find our publications</span><span class="link-arrow">→</span></div>
+          <div class="card-foot"><span>Explore our publications</span><span class="link-arrow">→</span></div>
         </a>
 
         <a class="card reveal" href="virtual-marketplace.html" id="res-card-marketplace">
           <div class="card-thumb">
-            <img src="assets/img/cocoon/cocoon-2711.jpg" alt="KNCV technical staff and partners during diagnostic training">
+            <img src="assets/img/home/resources-marketplace.jpg" alt="KNCV experts and partners discussing conference materials around a workshop table" loading="lazy">
           </div>
           <div class="card-body">
             <div class="meta"><span class="tag">Virtual marketplace</span></div>
             <h3>Virtual marketplace</h3>
-            <p>Posters and presentations by KNCV experts and partners from international conferences.</p>
+            <p>Posters and presentations shared by KNCV experts and partners at international conferences.</p>
           </div>
           <div class="card-foot"><span>Browse conference materials</span><span class="link-arrow">→</span></div>
         </a>
@@ -310,12 +440,13 @@
   <section class="section-sand annot" data-note="05 · Who we are">
     <div class="container split">
       <div class="reveal framed-photo">
-        <img src="assets/img/cocoon/cocoon-2030.jpg" alt="KNCV team collaborating with healthcare staff">
+        <img src="assets/img/cocoon/cocoon-2030.jpg" alt="KNCV team collaborating with healthcare staff" loading="lazy">
       </div>
-      <div class="reveal">
+      <div class="reveal home-who-copy">
         <span class="eyebrow">Who we are</span>
         <h2>About the KNCV Knowledge Exchange</h2>
-        <p class="lead" style="margin-top:16px">KNCV started the Knowledge Exchange in 2025, building on its Knowledge Institute work from 2022 to 2024. We created it to close the gap between global guidance and what happens in countries, by turning KNCV’s practical experience into ready-to-use learning.</p>
+        <p class="lead" style="margin-top:16px">KNCV TB Plus has more than 120 years of experience in generating and sharing knowledge. In 2022, we began repackaging this wealth of knowledge and experience into accessible, practical resources.</p>
+        <p class="lead">Our Knowledge Exchange, launched in 2025, builds on the work of our Knowledge Institute from 2022 to 2024. Our goal is to help bridge the gap between global guidance and local realities in the countries where we work, by translating our collective knowledge and practical experience into ready-to-use learning resources and tools.</p>
         <div class="hero-actions" style="margin-top:24px">
           <a class="btn btn-primary" id="about-intro-link" href="about.html">About the Knowledge Exchange →</a>
         </div>
@@ -329,23 +460,23 @@
       <div class="center reveal" style="margin-bottom:44px">
         <span class="eyebrow">Our Approach</span>
         <h2>What makes us different</h2>
-        <p class="lead">Our courses teach what works in practice, not theory.</p>
+        <p class="lead">Our courses combine a strong theoretical and conceptual foundation with a focus on what works in practice.</p>
       </div>
       <div class="grid g3 features-grid">
         <div class="feature">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h3>Taught by people who did the work</h3>
-          <p>Our course leads have used these tools themselves, in national programmes in over 40 countries.</p>
+          <h3>Learn from experts with hands-on experience</h3>
+          <p>Our course leads have first-hand experience of using these tools in national programmes across more than 40 countries.</p>
         </div>
         <div class="feature">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-          <h3>Built on real programmes</h3>
-          <p>Every course uses real cases from KNCV projects, so you learn what works in routine health services.</p>
+          <h3>Grounded in real-world experience</h3>
+          <p>Every course draws on real cases from KNCV projects, helping you understand what works in routine health services.</p>
         </div>
         <div class="feature">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-          <h3>Made with countries, for countries</h3>
-          <p>We develop our courses with partners across the South and the North, so what works in one country can help another.</p>
+          <h3>Developed with countries, for countries</h3>
+          <p>We develop our courses in collaboration with partners across the Global South and North, enabling countries to learn from each other and adapt successful approaches to their own contexts.</p>
         </div>
       </div>
     </div>
@@ -357,7 +488,7 @@
       <div class="reveal">
         <span class="eyebrow">Global Collaboration</span>
         <h2>Our partners</h2>
-        <p class="lead" style="margin-top:14px">At KNCV, we believe that only by working together can we create a healthier world. We work closely with WHO, the Global Fund and the Stop TB Partnership.</p>
+        <p class="lead" style="margin-top:14px">At KNCV, we believe that only by working together can we create a healthier world. We work closely with national TB programmes, ministries of health, academic institutions and global health organisations, including WHO, the Global Fund and the Stop TB Partnership.</p>
 
         <div class="home-partners-row" aria-label="Key global partners">
           <span class="home-partner-badge">World Health Organization (WHO)</span>
@@ -372,7 +503,7 @@
 
       <div class="reveal">
         <div class="framed-photo">
-          <img src="assets/img/kncv-map.jpg" alt="Map of the countries where KNCV works and its academic partners">
+          <img src="assets/img/home/kncv-where-we-work-map.jpg" alt="World map showing KNCV Central Office in the Netherlands, Country Offices in Nigeria and Vietnam, Affiliates, and Technical Assistance countries across Africa, Asia, Europe, and South America" loading="lazy">
         </div>
         <p class="small muted" style="margin-top:10px">Where we work: Countries where KNCV works and its academic partners.</p>
       </div>
